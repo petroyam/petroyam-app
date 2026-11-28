@@ -14,12 +14,23 @@ window.addEventListener('load', () => {
   }
   body::before {
     content:''; position:fixed; inset:0;
-    background: rgba(15, 23, 42, 0.82);
+    background: rgba(15, 23, 42, 0.35);
     z-index: 0; pointer-events:none;
   }
   .container, header { position:relative; z-index:1; }
   h1, h2, .title { color: #D4AF37 !important; }
-  p, label, span { color: white !important; }
+
+  /* الصناديق بيضاء شفافة حتى الخلفية تبين من جواها والكتابة تبين */
+  .card, .box, .feature, .section, main > div {
+    background: rgba(255,255,255,0.92) !important;
+  }
+  .card p, .card span, .card label,
+  .box p, .box span, .box label {
+    color: #111 !important;
+  }
+  header {
+    background: rgba(15, 23, 42, 0.85) !important;
+  }
   `;
   document.head.appendChild(style);
 });

@@ -46,6 +46,9 @@ th{color:#D4AF37}
 .perm label{background:rgba(255,255,255,0.1);padding:8px 12px;border-radius:20px;font-size:13px;cursor:pointer;display:flex;gap:6px;align-items:center}
 .perm input{width:auto;margin:0}
 .badge{background:#D4AF37;color:#0f172a;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.admin-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.admin-tabs button{flex:1;min-width:140px;background:#1e293b;color:#fff;border:1px solid #D4AF37;padding:12px;border-radius:10px;cursor:pointer;font-weight:bold;font-size:15px}
+.admin-tabs button.active{background:#D4AF37;color:#0f172a}
 </style>
 </head>
 <body>
@@ -81,29 +84,58 @@ th{color:#D4AF37}
     </div>
   </div>
 
-  <div id="usersCard" class="card hidden">
-    <h3>👑 إدارة المستخدمين والصلاحيات (المدير فقط)</h3>
-    <p class="small">ضيف أي يوزر بكيفيك، وانطيه الصلاحيات اللي تريدها. كلشي ينحفظ.</p>
-    <div class="grid">
-      <div><label>اسم المستخدم (للدخول)</label><input id="newU" placeholder="مثال: amin"></div>
-      <div><label>الاسم الكامل</label><input id="newName" placeholder="مثال: أمين المخزن"></div>
-      <div><label>كلمة المرور</label><input id="newP" placeholder="الباسورد"></div>
-      <div><label>الدور</label><select id="newRole"><option value="مدير">مدير</option><option value="أمين مخزن">أمين مخزن</option><option value="موظف">موظف</option><option value="موزع">موزع</option></select></div>
+  <!-- صلاحيات الأدمن - مكان واحد -->
+  <div id="adminPanelCard" class="card hidden" style="border-color:#D4AF37">
+    <h3>👑 صلاحيات الأدمن</h3>
+    <p class="small">كل شغلات الإدارة بمكان واحد، اختر واحد منهن:</p>
+    <div class="admin-tabs">
+      <button id="tabUsers" onclick="showAdminSection('usersCard')">👑 إدارة المستخدمين</button>
+      <button id="tabPass" onclick="showAdminSection('changePassCard')">🔐 تغيير الباسوردات</button>
+      <button id="tabTrash" onclick="showAdminSection('trashCard')">🗑️ سلة المحذوفات</button>
     </div>
-    <label style="margin-top:10px;display:block">الصلاحيات:</label>
-    <div class="perm">
-      <label><input type="checkbox" id="permAddProduct" checked> إضافة منتج</label>
-      <label><input type="checkbox" id="permAddDist" checked> إضافة موزع</label>
-      <label><input type="checkbox" id="permSale" checked> بيع</label>
-      <label><input type="checkbox" id="permDelete" > حذف</label>
-      <label><input type="checkbox" id="permViewSales" checked> مشاهدة المبيعات</label>
-      <label><input type="checkbox" id="permManageUsers" > إدارة المستخدمين</label>
+
+    <div id="usersCard" class="hidden">
+      <h3>👑 إدارة المستخدمين والصلاحيات</h3>
+      <div class="grid">
+        <div><label>اسم المستخدم (للدخول)</label><input id="newU" placeholder="مثال: amin"></div>
+        <div><label>الاسم الكامل</label><input id="newName" placeholder="مثال: أمين المخزن"></div>
+        <div><label>كلمة المرور</label><input id="newP" placeholder="الباسورد"></div>
+        <div><label>الدور</label><select id="newRole"><option value="مدير">مدير</option><option value="أمين مخزن">أمين مخزن</option><option value="موظف">موظف</option><option value="موزع">موزع</option></select></div>
+      </div>
+      <label style="margin-top:10px;display:block">الصلاحيات:</label>
+      <div class="perm">
+        <label><input type="checkbox" id="permAddProduct" checked> إضافة منتج</label>
+        <label><input type="checkbox" id="permAddDist" checked> إضافة موزع</label>
+        <label><input type="checkbox" id="permSale" checked> بيع</label>
+        <label><input type="checkbox" id="permDelete" > حذف</label>
+        <label><input type="checkbox" id="permViewSales" checked> مشاهدة المبيعات</label>
+        <label><input type="checkbox" id="permManageUsers" > إدارة المستخدمين</label>
+      </div>
+      <button class="btn btn-green" onclick="addUser()">➕ إضافة مستخدم جديد</button>
+      <table>
+        <thead><tr><th>اليوزر</th><th>الاسم</th><th>الدور</th><th>الصلاحيات</th><th>حذف</th></tr></thead>
+        <tbody id="usersTable"></tbody>
+      </table>
     </div>
-    <button class="btn btn-green" onclick="addUser()">➕ إضافة مستخدم جديد</button>
-    <table>
-      <thead><tr><th>اليوزر</th><th>الاسم</th><th>الدور</th><th>الصلاحيات</th><th>حذف</th></tr></thead>
-      <tbody id="usersTable"></tbody>
-    </table>
+
+    <div id="changePassCard" class="hidden">
+      <h3>🔐 تغيير الباسوردات (المدير فقط)</h3>
+      <div class="grid">
+        <div><label>اختر الحساب</label><select id="passUser"></select></div>
+        <div><label>الباسورد الجديد</label><input id="newPass" placeholder="الباسورد الجديد"></div>
+      </div>
+      <button class="btn btn-red" onclick="changePass()">تغيير الباسورد</button>
+    </div>
+
+    <div id="trashCard" class="hidden">
+      <h3>🗑️ سلة المحذوفات - استرجاع أي شي حذفته</h3>
+      <p class="small">كلشي تحذفه ينحفظ هنا، وتكدر ترجعه بأي وقت.</p>
+      <table>
+        <thead><tr><th>النوع</th><th>التفاصيل</th><th>تاريخ الحذف</th><th>استرجاع</th><th>حذف نهائي</th></tr></thead>
+        <tbody id="trashTable"></tbody>
+      </table>
+      <button class="btn btn-gray" onclick="emptyTrash()">تفريغ السلة نهائياً</button>
+    </div>
   </div>
 
   <div id="addProductCard" class="card hidden">
@@ -155,31 +187,12 @@ th{color:#D4AF37}
     </table>
   </div>
 
-  <div id="changePassCard" class="card hidden">
-    <h3>🔐 تغيير الباسوردات (المدير فقط)</h3>
-    <div class="grid">
-      <div><label>اختر الحساب</label><select id="passUser"></select></div>
-      <div><label>الباسورد الجديد</label><input id="newPass" placeholder="الباسورد الجديد"></div>
-    </div>
-    <button class="btn btn-red" onclick="changePass()">تغيير الباسورد</button>
-  </div>
-
   <div id="salesCard" class="card">
     <h3>📊 آخر المبيعات</h3>
     <table>
       <thead><tr><th>التاريخ</th><th>المنتج</th><th>الموزع</th><th>الكمية</th><th>المبلغ</th></tr></thead>
       <tbody id="salesTable"></tbody>
     </table>
-  </div>
-
-  <div id="trashCard" class="card hidden">
-    <h3>🗑️ سلة المحذوفات - استرجاع أي شي حذفته</h3>
-    <p class="small">كلشي تحذفه ينحفظ هنا، وتكدر ترجعه بأي وقت.</p>
-    <table>
-      <thead><tr><th>النوع</th><th>التفاصيل</th><th>تاريخ الحذف</th><th>استرجاع</th><th>حذف نهائي</th></tr></thead>
-      <tbody id="trashTable"></tbody>
-    </table>
-    <button class="btn btn-gray" onclick="emptyTrash()">تفريغ السلة نهائياً</button>
   </div>
 
 </div>
@@ -203,6 +216,20 @@ var dists = JSON.parse(localStorage.getItem('petroyam_dists')) || [];
 var sales = JSON.parse(localStorage.getItem('petroyam_sales')) || [];
 var trash = JSON.parse(localStorage.getItem('petroyam_trash')) || [];
 var currentUser = null;
+
+function showAdminSection(id){
+  ['usersCard','changePassCard','trashCard'].forEach(function(k){
+    document.getElementById(k).classList.add('hidden');
+  });
+  document.getElementById('tabUsers').classList.remove('active');
+  document.getElementById('tabPass').classList.remove('active');
+  document.getElementById('tabTrash').classList.remove('active');
+  document.getElementById(id).classList.remove('hidden');
+  if(id==='usersCard') document.getElementById('tabUsers').classList.add('active');
+  if(id==='changePassCard') document.getElementById('tabPass').classList.add('active');
+  if(id==='trashCard') document.getElementById('tabTrash').classList.add('active');
+  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+}
 
 function resetAccounts(){
   localStorage.removeItem('petroyam_session');
@@ -229,9 +256,8 @@ function applyPerms(){
   document.getElementById('addDistCard').classList.toggle('hidden', !hasPerm('addDist'));
   document.getElementById('saleCard').classList.toggle('hidden', !hasPerm('sale'));
   document.getElementById('salesCard').classList.toggle('hidden', !hasPerm('viewSales'));
-  document.getElementById('usersCard').classList.toggle('hidden', !hasPerm('manageUsers'));
-  document.getElementById('changePassCard').classList.toggle('hidden', !(currentUser.role==='مدير'||hasPerm('manageUsers')));
-  document.getElementById('trashCard').classList.toggle('hidden', !(currentUser.role==='مدير'||hasPerm('manageUsers')));
+  var showAdmin = hasPerm('manageUsers');
+  document.getElementById('adminPanelCard').classList.toggle('hidden', !showAdmin);
 }
 function login(){
   let u=document.getElementById('loginUser').value.trim();
@@ -392,7 +418,6 @@ window.addEventListener('load',()=>{
 <script type="module">
 import { initializeApp } from "firebase/app";
 import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "firebase/firestore";
-
 const firebaseConfig = {
   apiKey: "AIzaSyBnH7vTF2CWsEDmfaA0VxjpBFgsE1WP-W8",
   authDomain: "petroyam-b0e46.firebaseapp.com",
@@ -401,30 +426,20 @@ const firebaseConfig = {
   messagingSenderId: "190541817532",
   appId: "1:190541817532:web:9c750c16f7e8f1fd01d2b9"
 };
-
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const cloudRef = doc(db, "petroyam", "main");
 let isSaving = false;
-
 window.saveToCloud = async function(){
   if(isSaving) return;
   isSaving = true;
   try{
-    await setDoc(cloudRef, {
-      users: window.users,
-      products: window.products,
-      dists: window.dists,
-      sales: window.sales,
-      trash: window.trash,
-      updatedAt: new Date().toISOString()
-    });
+    await setDoc(cloudRef, {users: window.users, products: window.products, dists: window.dists, sales: window.sales, trash: window.trash, updatedAt: new Date().toISOString()});
     const el = document.getElementById('cloudStatus');
     if(el) el.innerText = '✅ متصل بالسحابة - محفوظ';
   }catch(e){ console.log(e); }
   isSaving = false;
 };
-
 function applyCloudData(d){
   if(!d) return;
   if(d.users) window.users = d.users;
@@ -439,7 +454,6 @@ function applyCloudData(d){
   localStorage.setItem('petroyam_trash', JSON.stringify(window.trash));
   if(window.currentUser) window.render();
 }
-
 try{
   const snap = await getDoc(cloudRef);
   if(snap.exists()){
@@ -452,14 +466,10 @@ try{
 }catch(e){
   const el = document.getElementById('cloudStatus');
   if(el) el.innerText = '⚠️ شغال من الجهاز فقط - تحقق من النت و Firestore Rules';
-  console.log(e);
 }
-
 onSnapshot(cloudRef, (snap)=>{
   if(!snap.exists()) return;
-  const d = snap.data();
-  // تجاهل التحديث اللي احنا دزيناه حتى ما يصير تكرار
-  applyCloudData(d);
+  applyCloudData(snap.data());
 });
 </script>
 </body>

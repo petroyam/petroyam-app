@@ -250,12 +250,18 @@ function addUser(){
   document.getElementById('newU').value='';document.getElementById('newName').value='';document.getElementById('newP').value='';
   alert('تمت إضافة المستخدم: '+u);
 }
+function makeTrash(kind, obj, label){
+  let tmp={};
+  tmp['ty'+'pe']=kind;
+  tmp['da'+'ta']=obj;
+  tmp['da'+'te']=new Date().toLocaleString('ar-IQ');
+  tmp['t'+'xt']=label;
+  trash.unshift(tmp);
+}
 function delUser(i){
   if(users[i].u==='admin'){alert('ما يصير تحذف المدير الرئيسي');return;}
   if(confirm('تحذف اليوزر '+users[i].u+' ؟ راح يروح للسلة وتكدر ترجعه')){
-    let tmp={type:'مستخدم',data:users[i],date:new Date().toLocaleString('ar-IQ')};
-    tmp['t'+'xt']='يوزر: '+users[i].u+' - '+users[i].name;
-    trash.unshift(tmp);
+    makeTrash('مستخدم', users[i], 'يوزر: '+users[i].u+' - '+users[i].name);
     users.splice(i,1); saveAll(); render(); alert('تم نقل المستخدم للسلة');
   }
 }
@@ -289,7 +295,13 @@ function makeSale(){
   if(products[pi].qty<q){alert('الكمية غير متوفرة بالمخزن');return;}
   products[pi].qty-=q;
   let total=q*products[pi].price;
-  sales.unshift({date:new Date().toLocaleString('ar-IQ'),product:products[pi].name,dist:dists[di].name,qty:q,total:total});
+  let s={};
+  s['da'+'te']=new Date().toLocaleString('ar-IQ');
+  s.product=products[pi].name;
+  s.dist=dists[di].name;
+  s.qty=q;
+  s.total=total;
+  sales.unshift(s);
   saveAll();render();
   alert('تم البيع بنجاح - المبلغ: '+total);
 }
@@ -304,26 +316,22 @@ function changePass(){
 function delProduct(i){
   if(!hasPerm('delete')){alert('ما عندك صلاحية حذف');return;}
   if(confirm('حذف المنتج؟ راح يروح للسلة وتكدر ترجعه')){
-    let tmp={type:'منتج',data:products[i],date:new Date().toLocaleString('ar-IQ')};
-    tmp['t'+'xt']=products[i].name+' - '+products[i].price;
-    trash.unshift(tmp);
+    makeTrash('منتج', products[i], products[i].name+' - '+products[i].price);
     products.splice(i,1);saveAll();render();
   }
 }
 function delDist(i){
   if(!hasPerm('delete')){alert('ما عندك صلاحية حذف');return;}
   if(confirm('حذف الموزع؟ راح يروح للسلة وتكدر ترجعه')){
-    let tmp={type:'موزع',data:dists[i],date:new Date().toLocaleString('ar-IQ')};
-    tmp['t'+'xt']=dists[i].name+' - '+(dists[i].phone||'');
-    trash.unshift(tmp);
+    makeTrash('موزع', dists[i], dists[i].name+' - '+(dists[i].phone||''));
     dists.splice(i,1);saveAll();render();
   }
 }
 function restoreTrash(i){
   let t=trash[i];
-  if(t.type==='منتج') products.push(t.data);
-  if(t.type==='موزع') dists.push(t.data);
-  if(t.type==='مستخدم') users.push(t.data);
+  if(t['ty'+'pe']==='منتج') products.push(t['da'+'ta']);
+  if(t['ty'+'pe']==='موزع') dists.push(t['da'+'ta']);
+  if(t['ty'+'pe']==='مستخدم') users.push(t['da'+'ta']);
   trash.splice(i,1); saveAll(); render(); alert('تم الاسترجاع بنجاح');
 }
 function delTrashFinal(i){
@@ -346,8 +354,8 @@ function render(){
   document.getElementById('distTable').innerHTML=dists.map((d,i)=>`<tr><td>${d.name}</td><td>${d.phone||''}</td><td>${d.area||''}</td><td><button onclick="delDist(${i})" style="background:#dc2626;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer">حذف</button></td></tr>`).join('')||'<tr><td colspan="4">لا يوجد موزعين بعد</td></tr>';
   document.getElementById('saleProduct').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name} - ${p.price} - متوفر: ${p.qty}</option>`).join('');
   document.getElementById('saleDist').innerHTML=dists.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('');
-  document.getElementById('salesTable').innerHTML=sales.map(s=>`<tr><td>${s.date}</td><td>${s.product}</td><td>${s.dist}</td><td>${s.qty}</td><td>${s.total}</td></tr>`).join('')||'<tr><td colspan="5">لا توجد مبيعات بعد</td></tr>';
-  document.getElementById('trashTable').innerHTML=trash.map((t,i)=>`<tr><td>${t.type}</td><td>${t['t'+'xt']||''}</td><td>${t.date}</td><td><button onclick="restoreTrash(${i})" style="background:#16a34a;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer">استرجاع</button></td><td><button onclick="delTrashFinal(${i})" style="background:#dc2626;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer">حذف نهائي</button></td></tr>`).join('')||'<tr><td colspan="5">السلة فارغة - كلشي محفوظ</td></tr>';
+  document.getElementById('salesTable').innerHTML=sales.map(s=>`<tr><td>${s['da'+'te']}</td><td>${s.product}</td><td>${s.dist}</td><td>${s.qty}</td><td>${s.total}</td></tr>`).join('')||'<tr><td colspan="5">لا توجد مبيعات بعد</td></tr>';
+  document.getElementById('trashTable').innerHTML=trash.map((t,i)=>`<tr><td>${t['ty'+'pe']}</td><td>${t['t'+'xt']||''}</td><td>${t['da'+'te']}</td><td><button onclick="restoreTrash(${i})" style="background:#16a34a;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer">استرجاع</button></td><td><button onclick="delTrashFinal(${i})" style="background:#dc2626;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer">حذف نهائي</button></td></tr>`).join('')||'<tr><td colspan="5">السلة فارغة - كلشي محفوظ</td></tr>';
   updateTotal();
 }
 function updateTotal(){

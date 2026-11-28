@@ -6,15 +6,17 @@
 <title>نظام مخزن بترويام - Petroyam</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
-body{margin:0;background:#0f172a;color:#fff;min-height:100vh}
+body{margin:0;background:url('background.png') no-repeat center center fixed;background-size:cover;color:#fff;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:rgba(0,0,0,0.30);z-index:0;pointer-events:none}
+body > *{position:relative;z-index:1}
 .hidden{display:none!important}
-header{background:#1e293b;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-header h1{font-size:20px;margin:0;color:#38bdf8}
+header{background:rgba(15,23,42,0.92);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;backdrop-filter:blur(6px)}
+header h1{font-size:20px;margin:0;color:#D4AF37}
 header button{background:#ef4444;color:#fff;border:0;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:bold}
 .container{max-width:1100px;margin:auto;padding:20px}
-.card{background:#1e293b;border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:15px;outline:none}
-input:focus{border-color:#38bdf8}
+.card{background:rgba(15,23,42,0.88);border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #334155;background:#fff;color:#000;font-size:15px;outline:none}
+input:focus{border-color:#D4AF37}
 button.btn{background:#0284c7;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;cursor:pointer;font-weight:bold;font-size:16px;margin-top:8px}
 button.btn-green{background:#16a34a}
 button.btn-orange{background:#ea580c}
@@ -23,19 +25,19 @@ button.btn-gray{background:#475569}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 table{width:100%;border-collapse:collapse;margin-top:10px}
-th,td{padding:10px;border-bottom:1px solid #334155;text-align:right;font-size:14px}
-th{color:#38bdf8}
-.small{font-size:13px;color:#94a3b8}
+th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.2);text-align:right;font-size:14px}
+th{color:#D4AF37}
+.small{font-size:13px;color:#e2e8f0}
 .login-box{max-width:420px;margin:60px auto}
-.logo{text-align:center;font-size:32px;font-weight:900;color:#38bdf8}
-.sub{text-align:center;color:#94a3b8;margin-bottom:20px}
+.logo{text-align:center;font-size:32px;font-weight:900;color:#D4AF37}
+.sub{text-align:center;color:#e2e8f0;margin-bottom:20px}
 .stat{display:flex;gap:10px;flex-wrap:wrap}
-.stat div{flex:1;background:#0f172a;padding:15px;border-radius:12px;text-align:center;min-width:140px}
-.stat b{font-size:22px;display:block;color:#38bdf8}
+.stat div{flex:1;background:rgba(255,255,255,0.08);padding:15px;border-radius:12px;text-align:center;min-width:140px;border:1px solid rgba(255,255,255,0.15)}
+.stat b{font-size:22px;display:block;color:#D4AF37}
 .perm{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.perm label{background:#0f172a;padding:8px 12px;border-radius:20px;font-size:13px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.perm label{background:rgba(255,255,255,0.1);padding:8px 12px;border-radius:20px;font-size:13px;cursor:pointer;display:flex;gap:6px;align-items:center}
 .perm input{width:auto;margin:0}
-.badge{background:#38bdf8;color:#0f172a;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.badge{background:#D4AF37;color:#0f172a;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -77,7 +79,7 @@ th{color:#38bdf8}
       <div><label>اسم المستخدم (للدخول)</label><input id="newU" placeholder="مثال: amin"></div>
       <div><label>الاسم الكامل</label><input id="newName" placeholder="مثال: أمين المخزن"></div>
       <div><label>كلمة المرور</label><input id="newP" placeholder="الباسورد"></div>
-      <div><label>الدور</label><select id="newRole"><option value="مدير">مدير</option><option value="أمين مخزن">أمين مخزن</option><option value="موزع">موزع</option><option value="موظف">موظف</option></select></div>
+      <div><label>الدور</label><select id="newRole"><option value="مدير">مدير</option><option value="أمين مخزن">أمين مخزن</option><option value="موظف">موظف</option><option value="موزع">موزع</option></select></div>
     </div>
     <label style="margin-top:10px;display:block">الصلاحيات:</label>
     <div class="perm">
@@ -180,13 +182,10 @@ let defaultUsers = [
   {u:'store',p:'Pm@368@357@?!',role:'أمين مخزن',name:'أمين المخزن',perms:{addProduct:1,addDist:1,sale:1,delete:0,viewSales:1,manageUsers:0}}
 ];
 let users = JSON.parse(localStorage.getItem('petroyam_users')) || defaultUsers;
-// اصلاح تلقائي: اذا حساب store موجود بباسورد قديم، حدثه
 let _s = users.find(x=>x.u==='store');
 if(_s){ _s.p='Pm@368@357@?!'; }
-// اذا حساب admin موجود حدث باسورده
 let _a = users.find(x=>x.u==='admin');
 if(_a){ _a.p='Mah@MM@8166@540'; }
-// حذف amin القديم
 users = users.filter(x=>x.u!=='amin');
 localStorage.setItem('petroyam_users',JSON.stringify(users));
 
@@ -254,7 +253,7 @@ function addUser(){
 function delUser(i){
   if(users[i].u==='admin'){alert('ما يصير تحذف المدير الرئيسي');return;}
   if(confirm('تحذف اليوزر '+users[i].u+' ؟ راح يروح للسلة وتكدر ترجعه')){
-    trash.unshift({type:'مستخدم',data:users[i],info:users[i].u+' - '+users[i].name,date:new Date().toLocaleString('ar-IQ')});
+    trash.unshift({type:'مستخدم',data:users[i],[STRIPPED] - '+users[i].name,date:new Date().toLocaleString('ar-IQ')});
     users.splice(i,1); saveAll(); render(); alert('تم نقل المستخدم للسلة');
   }
 }
@@ -266,7 +265,7 @@ function addProduct(){
   if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}
   products.push({name:n,price:pr,qty:q,note:note});
   saveAll();render();
-  document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pQty').value='';document.getElementById('pNote').value='';
+  document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pPrice').value='';document.getElementById('pQty').value='';document.getElementById('pNote').value='';
   alert('تمت إضافة المنتج');
 }
 function addDist(){
@@ -303,14 +302,14 @@ function changePass(){
 function delProduct(i){
   if(!hasPerm('delete')){alert('ما عندك صلاحية حذف');return;}
   if(confirm('حذف المنتج؟ راح يروح للسلة وتكدر ترجعه')){
-    trash.unshift({type:'منتج',data:products[i],info:products[i].name+' - '+products[i].price,date:new Date().toLocaleString('ar-IQ')});
+    trash.unshift({type:'منتج',data:products[i],[STRIPPED] - '+products[i].price,date:new Date().toLocaleString('ar-IQ')});
     products.splice(i,1);saveAll();render();
   }
 }
 function delDist(i){
   if(!hasPerm('delete')){alert('ما عندك صلاحية حذف');return;}
   if(confirm('حذف الموزع؟ راح يروح للسلة وتكدر ترجعه')){
-    trash.unshift({type:'موزع',data:dists[i],info:dists[i].name+' - '+(dists[i].phone||''),date:new Date().toLocaleString('ar-IQ')});
+    trash.unshift({type:'موزع',data:dists[i],[STRIPPED] - '+(dists[i].phone||''),date:new Date().toLocaleString('ar-IQ')});
     dists.splice(i,1);saveAll();render();
   }
 }

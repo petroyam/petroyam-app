@@ -3,52 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نظام مخزن بترويام - Petroyam</title>
+<title>PETROYAM | نظام إدارة المخزن والمبيعات</title>
 <script type="importmap">
-{
-  "imports": {
-    "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
-    "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
-  }
-}
+{"imports":{"firebase/app":"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js","firebase/firestore":"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"}}
 </script>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
-body{margin:0;background:url('background.png') no-repeat center center fixed;background-size:cover;color:#fff;min-height:100vh}
-body::before{content:'';position:fixed;inset:0;background:rgba(0,0,0,0.30);z-index:0;pointer-events:none}
-body > *{position:relative;z-index:1}
+:root{--gold:#D4AF37;--dark:#0F172A;--card:#111E36;--blue:#0284C7;--green:#16A34A;--orange:#EA580C;--red:#DC2626;--gray:#475569}
+body{margin:0;background:#0B1226 url('background.png') no-repeat center center fixed;background-size:cover;color:#fff;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:rgba(3,7,18,.72);z-index:0}
+body>*{position:relative;z-index:1}
 .hidden{display:none!important}
-header{background:rgba(15,23,42,0.92);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;backdrop-filter:blur(6px)}
-header h1{font-size:20px;margin:0;color:#D4AF37}
-header button{background:#ef4444;color:#fff;border:0;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:bold}
-.container{max-width:1100px;margin:auto;padding:20px}
-.card{background:rgba(15,23,42,0.88);border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
-input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #334155;background:#fff;color:#000;font-size:15px;outline:none}
-input:focus{border-color:#D4AF37}
-button.btn{background:#0284c7;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;cursor:pointer;font-weight:bold;font-size:16px;margin-top:8px}
-button.btn-green{background:#16a34a}
-button.btn-orange{background:#ea580c}
-button.btn-red{background:#dc2626}
-button.btn-gray{background:#475569}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.2);text-align:right;font-size:14px}
-th{color:#D4AF37}
-.small{font-size:13px;color:#e2e8f0}
-.login-box{max-width:420px;margin:60px auto}
-.logo{text-align:center;font-size:32px;font-weight:900;color:#D4AF37}
-.sub{text-align:center;color:#e2e8f0;margin-bottom:20px}
-.stat{display:flex;gap:10px;flex-wrap:wrap}
-.stat div{flex:1;background:rgba(255,255,255,0.08);padding:15px;border-radius:12px;text-align:center;min-width:140px;border:1px solid rgba(255,255,255,0.15)}
-.stat b{font-size:22px;display:block;color:#D4AF37}
+/* Header */
+header{background:rgba(15,23,42,.95);border-bottom:2px solid var(--gold);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:44px;height:44px;background:var(--gold);color:#0F172A;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
+.brand h1{font-size:19px;margin:0;line-height:1.2}
+.brand small{color:#CBD5E1;font-size:12px}
+header button{background:var(--red);color:#fff;border:0;padding:9px 18px;border-radius:9px;cursor:pointer;font-weight:bold}
+.container{max-width:1150px;margin:auto;padding:20px}
+/* Cards */
+.card{background:rgba(17,30,54,.94);border:1px solid rgba(212,175,55,.28);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p.desc{margin:0 0 14px;color:#CBD5E1;font-size:13px}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #334155;background:#fff;color:#111;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+label{font-size:13px;color:#E2E8F0;font-weight:600}
+button.btn{background:var(--blue);color:#fff;border:0;padding:12px;border-radius:10px;width:100%;cursor:pointer;font-weight:bold;font-size:15px;margin-top:8px}
+.btn-green{background:var(--green)!important}.btn-orange{background:var(--orange)!important}.btn-red{background:var(--red)!important}.btn-gray{background:var(--gray)!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.brand h1{font-size:16px}}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th{padding:11px 10px;text-align:right;color:var(--gold);font-size:13px;border-bottom:2px solid rgba(212,175,55,.35)}
+td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+tr:last-child td{border-bottom:0}
+.small-btn{border:0;padding:6px 12px;border-radius:7px;cursor:pointer;color:#fff;font-weight:bold}
+.login-box{max-width:430px;margin:55px auto}
+.logo{text-align:center;font-size:34px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.sub{text-align:center;color:#CBD5E1;margin-bottom:18px}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:700px){.stat{grid-template-columns:1fr 1fr}}
+.stat div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:16px;border-radius:14px;text-align:center}
+.stat span{font-size:13px;color:#E2E8F0}
+.stat b{font-size:24px;display:block;color:var(--gold);margin-top:6px}
 .perm{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.perm label{background:rgba(255,255,255,0.1);padding:8px 12px;border-radius:20px;font-size:13px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.perm label{background:rgba(255,255,255,.08);padding:8px 12px;border-radius:20px;font-size:13px;cursor:pointer;display:flex;gap:6px;align-items:center;font-weight:400}
 .perm input{width:auto;margin:0}
-.badge{background:#D4AF37;color:#0f172a;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.badge{background:var(--gold);color:#0F172A;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 .admin-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.admin-tabs button{flex:1;min-width:140px;background:#1e293b;color:#fff;border:1px solid #D4AF37;padding:12px;border-radius:10px;cursor:pointer;font-weight:bold;font-size:15px}
-.admin-tabs button.active{background:#D4AF37;color:#0f172a}
+.admin-tabs button{flex:1;min-width:140px;background:#1E293B;color:#fff;border:1px solid var(--gold);padding:12px;border-radius:10px;cursor:pointer;font-weight:bold}
+.admin-tabs button.active{background:var(--gold);color:#0F172A}
+.section-title{border-right:4px solid var(--gold);padding-right:10px}
 </style>
 </head>
 <body>
@@ -56,90 +61,92 @@ th{color:#D4AF37}
 <div id="loginPage" class="container">
   <div class="card login-box">
     <div class="logo">PETROYAM</div>
-    <div class="sub">نظام إدارة المخزن والمبيعات</div>
+    <div class="sub">نظام إدارة المخزن والمبيعات والفواتير</div>
     <label>اسم المستخدم</label>
     <input id="loginUser" placeholder="اسم المستخدم">
     <label>كلمة المرور</label>
     <input id="loginPass" type="password" placeholder="••••••••">
-    <button class="btn" onclick="login()">دخول</button>
-    <p id="loginError" style="color:#f87171;text-align:center"></p>
-    <p id="cloudStatus" style="color:#fbbf24;text-align:center;font-size:13px">جاري الاتصال بالسحابة...</p>
-    <button class="btn btn-gray" onclick="resetAccounts()" style="font-size:13px">اذا ما دخل حسابك اضغط هنا لاستعادة الحسابات</button>
+    <button class="btn" onclick="login()">دخول للنظام</button>
+    <p id="loginError" style="color:#F87171;text-align:center"></p>
+    <p id="cloudStatus" style="color:#FBBF24;text-align:center;font-size:13px">جاري الاتصال بالسحابة...</p>
+    <button class="btn btn-gray" onclick="resetAccounts()" style="font-size:13px">استعادة الحسابات الافتراضية</button>
   </div>
 </div>
 
 <div id="appPage" class="hidden">
 <header>
-  <h1>🏭 PETROYAM - <span id="welcomeName"></span></h1>
-  <button onclick="logout()">خروج</button>
+  <div class="brand">
+    <div class="brand-logo">P</div>
+    <div><h1>PETROYAM</h1><small>نظام إدارة المخزن والمبيعات</small></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span id="welcomeName" style="font-size:14px"></span>
+    <button onclick="logout()">خروج</button>
+  </div>
 </header>
 
 <div class="container">
+
+  <!-- لوحة الأرقام -->
   <div class="card">
+    <h3 class="section-title">📊 لوحة التحكم</h3>
+    <p class="desc">نظرة سريعة على شغل اليوم</p>
     <div class="stat">
-      <div><span>إجمالي المنتجات</span><b id="statProducts">0</b></div>
-      <div><span>إجمالي الموزعين</span><b id="statDist">0</b></div>
-      <div><span>إجمالي المخزون</span><b id="statStock">0</b></div>
-      <div><span>إجمالي المبيعات</span><b id="statSales">0</b></div>
+      <div><span>📦 إجمالي المنتجات</span><b id="statProducts">0</b></div>
+      <div><span>👥 إجمالي الموزعين</span><b id="statDist">0</b></div>
+      <div><span>📦 إجمالي المخزون</span><b id="statStock">0</b></div>
+      <div><span>💰 إجمالي المبيعات</span><b id="statSales">0</b></div>
     </div>
   </div>
 
-  <!-- صلاحيات الأدمن - مكان واحد -->
-  <div id="adminPanelCard" class="card hidden" style="border-color:#D4AF37">
-    <h3>👑 صلاحيات الأدمن</h3>
-    <p class="small">كل شغلات الإدارة بمكان واحد، اختر واحد منهن:</p>
+  <!-- صلاحيات الأدمن -->
+  <div id="adminPanelCard" class="card hidden">
+    <h3 class="section-title">👑 صلاحيات الأدمن</h3>
+    <p class="desc">كل أدوات الإدارة في مكان واحد</p>
     <div class="admin-tabs">
       <button id="tabUsers" onclick="showAdminSection('usersCard')">👑 إدارة المستخدمين</button>
       <button id="tabPass" onclick="showAdminSection('changePassCard')">🔐 تغيير الباسوردات</button>
       <button id="tabTrash" onclick="showAdminSection('trashCard')">🗑️ سلة المحذوفات</button>
     </div>
-
     <div id="usersCard" class="hidden">
-      <h3>👑 إدارة المستخدمين والصلاحيات</h3>
+      <h3>إدارة المستخدمين والصلاحيات</h3>
       <div class="grid">
         <div><label>اسم المستخدم (للدخول)</label><input id="newU" placeholder="مثال: amin"></div>
         <div><label>الاسم الكامل</label><input id="newName" placeholder="مثال: أمين المخزن"></div>
         <div><label>كلمة المرور</label><input id="newP" placeholder="الباسورد"></div>
         <div><label>الدور</label><select id="newRole"><option value="مدير">مدير</option><option value="أمين مخزن">أمين مخزن</option><option value="موظف">موظف</option><option value="موزع">موزع</option></select></div>
       </div>
-      <label style="margin-top:10px;display:block">الصلاحيات:</label>
+      <label style="display:block;margin-top:10px">الصلاحيات:</label>
       <div class="perm">
         <label><input type="checkbox" id="permAddProduct" checked> إضافة منتج</label>
         <label><input type="checkbox" id="permAddDist" checked> إضافة موزع</label>
         <label><input type="checkbox" id="permSale" checked> بيع</label>
-        <label><input type="checkbox" id="permDelete" > حذف</label>
+        <label><input type="checkbox" id="permDelete"> حذف</label>
         <label><input type="checkbox" id="permViewSales" checked> مشاهدة المبيعات</label>
-        <label><input type="checkbox" id="permManageUsers" > إدارة المستخدمين</label>
+        <label><input type="checkbox" id="permManageUsers"> إدارة المستخدمين</label>
       </div>
       <button class="btn btn-green" onclick="addUser()">➕ إضافة مستخدم جديد</button>
-      <table>
-        <thead><tr><th>اليوزر</th><th>الاسم</th><th>الدور</th><th>الصلاحيات</th><th>حذف</th></tr></thead>
-        <tbody id="usersTable"></tbody>
-      </table>
+      <table><thead><tr><th>اليوزر</th><th>الاسم</th><th>الدور</th><th>الصلاحيات</th><th>حذف</th></tr></thead><tbody id="usersTable"></tbody></table>
     </div>
-
     <div id="changePassCard" class="hidden">
-      <h3>🔐 تغيير الباسوردات (المدير فقط)</h3>
+      <h3>تغيير الباسوردات</h3>
       <div class="grid">
         <div><label>اختر الحساب</label><select id="passUser"></select></div>
         <div><label>الباسورد الجديد</label><input id="newPass" placeholder="الباسورد الجديد"></div>
       </div>
       <button class="btn btn-red" onclick="changePass()">تغيير الباسورد</button>
     </div>
-
     <div id="trashCard" class="hidden">
-      <h3>🗑️ سلة المحذوفات - استرجاع أي شي حذفته</h3>
-      <p class="small">كلشي تحذفه ينحفظ هنا، وتكدر ترجعه بأي وقت.</p>
-      <table>
-        <thead><tr><th>النوع</th><th>التفاصيل</th><th>تاريخ الحذف</th><th>استرجاع</th><th>حذف نهائي</th></tr></thead>
-        <tbody id="trashTable"></tbody>
-      </table>
+      <h3>سلة المحذوفات</h3>
+      <p class="desc">كلشي تحذفه ينحفظ هنا وتكدر ترجعه</p>
+      <table><thead><tr><th>النوع</th><th>التفاصيل</th><th>تاريخ الحذف</th><th>استرجاع</th><th>حذف نهائي</th></tr></thead><tbody id="trashTable"></tbody></table>
       <button class="btn btn-gray" onclick="emptyTrash()">تفريغ السلة نهائياً</button>
     </div>
   </div>
 
+  <!-- إضافة منتج -->
   <div id="addProductCard" class="card hidden">
-    <h3>➕ إضافة منتج جديد</h3>
+    <h3 class="section-title">➕ إضافة منتج جديد</h3>
     <div class="grid">
       <div><label>اسم المنتج</label><input id="pName" placeholder="مثال: زيت محرك"></div>
       <div><label>سعر الكارتون</label><input id="pPrice" type="number" placeholder="0"></div>
@@ -149,8 +156,9 @@ th{color:#D4AF37}
     <button class="btn btn-green" onclick="addProduct()">إضافة المنتج</button>
   </div>
 
+  <!-- إضافة موزع -->
   <div id="addDistCard" class="card hidden">
-    <h3>👤 إضافة موزع جديد</h3>
+    <h3 class="section-title">👤 إضافة موزع جديد</h3>
     <div class="grid">
       <div><label>اسم الموزع</label><input id="dName" placeholder="اسم الموزع"></div>
       <div><label>رقم الهاتف</label><input id="dPhone" placeholder="07xxxxxxxxx"></div>
@@ -160,8 +168,9 @@ th{color:#D4AF37}
     <button class="btn btn-orange" onclick="addDist()">إضافة الموزع</button>
   </div>
 
+  <!-- بيع -->
   <div id="saleCard" class="card">
-    <h3>🛒 بيع منتج</h3>
+    <h3 class="section-title">🛒 بيع منتج</h3>
     <div class="grid">
       <div><label>اختر المنتج</label><select id="saleProduct"></select></div>
       <div><label>اختر الموزع</label><select id="saleDist"></select></div>
@@ -172,305 +181,115 @@ th{color:#D4AF37}
   </div>
 
   <div class="card">
-    <h3>📦 المنتجات والمخزون</h3>
-    <table>
-      <thead><tr><th>المنتج</th><th>السعر</th><th>الكمية</th><th>ملاحظات</th><th>حذف</th></tr></thead>
-      <tbody id="productTable"></tbody>
-    </table>
+    <h3 class="section-title">📦 المنتجات والمخزون</h3>
+    <table><thead><tr><th>المنتج</th><th>السعر</th><th>الكمية</th><th>ملاحظات</th><th>حذف</th></tr></thead><tbody id="productTable"></tbody></table>
   </div>
 
   <div class="card">
-    <h3>👥 الموزعين</h3>
-    <table>
-      <thead><tr><th>الاسم</th><th>الهاتف</th><th>المنطقة</th><th>حذف</th></tr></thead>
-      <tbody id="distTable"></tbody>
-    </table>
+    <h3 class="section-title">👥 الموزعين</h3>
+    <table><thead><tr><th>الاسم</th><th>الهاتف</th><th>المنطقة</th><th>حذف</th></tr></thead><tbody id="distTable"></tbody></table>
   </div>
 
   <div id="salesCard" class="card">
-    <h3>📊 آخر المبيعات</h3>
-    <table>
-      <thead><tr><th>التاريخ</th><th>المنتج</th><th>الموزع</th><th>الكمية</th><th>المبلغ</th></tr></thead>
-      <tbody id="salesTable"></tbody>
-    </table>
+    <h3 class="section-title">📊 آخر المبيعات</h3>
+    <table><thead><tr><th>التاريخ</th><th>المنتج</th><th>الموزع</th><th>الكمية</th><th>المبلغ</th></tr></thead><tbody id="salesTable"></tbody></table>
   </div>
 
 </div>
 </div>
 
 <script>
-var defaultUsers = [
-  {u:'admin',p:'Mah@MM@8166@540',role:'مدير',name:'محمود - المدير',perms:{addProduct:1,addDist:1,sale:1,delete:1,viewSales:1,manageUsers:1}},
-  {u:'store',p:'Pm@368@357@?!',role:'أمين مخزن',name:'أمين المخزن',perms:{addProduct:1,addDist:1,sale:1,delete:0,viewSales:1,manageUsers:0}}
+var defaultUsers=[
+ {u:'admin',p:'Mah@MM@8166@540',role:'مدير',name:'محمود - المدير',perms:{addProduct:1,addDist:1,sale:1,delete:1,viewSales:1,manageUsers:1}},
+ {u:'store',p:'Pm@368@357@?!',role:'أمين مخزن',name:'أمين المخزن',perms:{addProduct:1,addDist:1,sale:1,delete:0,viewSales:1,manageUsers:0}}
 ];
-var users = JSON.parse(localStorage.getItem('petroyam_users')) || defaultUsers;
-var _s = users.find(x=>x.u==='store');
-if(_s){ _s.p='Pm@368@357@?!'; }
-var _a = users.find(x=>x.u==='admin');
-if(_a){ _a.p='Mah@MM@8166@540'; }
-users = users.filter(x=>x.u!=='amin');
+var users=JSON.parse(localStorage.getItem('petroyam_users'))||defaultUsers;
+var _s=users.find(x=>x.u==='store'); if(_s){_s.p='Pm@368@357@?!';}
+var _a=users.find(x=>x.u==='admin'); if(_a){_a.p='Mah@MM@8166@540';}
+users=users.filter(x=>x.u!=='amin');
 localStorage.setItem('petroyam_users',JSON.stringify(users));
-
-var products = JSON.parse(localStorage.getItem('petroyam_products')) || [];
-var dists = JSON.parse(localStorage.getItem('petroyam_dists')) || [];
-var sales = JSON.parse(localStorage.getItem('petroyam_sales')) || [];
-var trash = JSON.parse(localStorage.getItem('petroyam_trash')) || [];
-var currentUser = null;
-
+var products=JSON.parse(localStorage.getItem('petroyam_products'))||[];
+var dists=JSON.parse(localStorage.getItem('petroyam_dists'))||[];
+var sales=JSON.parse(localStorage.getItem('petroyam_sales'))||[];
+var trash=JSON.parse(localStorage.getItem('petroyam_trash'))||[];
+var currentUser=null;
 function showAdminSection(id){
-  ['usersCard','changePassCard','trashCard'].forEach(function(k){
-    document.getElementById(k).classList.add('hidden');
-  });
-  document.getElementById('tabUsers').classList.remove('active');
-  document.getElementById('tabPass').classList.remove('active');
-  document.getElementById('tabTrash').classList.remove('active');
-  document.getElementById(id).classList.remove('hidden');
-  if(id==='usersCard') document.getElementById('tabUsers').classList.add('active');
-  if(id==='changePassCard') document.getElementById('tabPass').classList.add('active');
-  if(id==='trashCard') document.getElementById('tabTrash').classList.add('active');
-  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+ ['usersCard','changePassCard','trashCard'].forEach(function(k){document.getElementById(k).classList.add('hidden');});
+ ['tabUsers','tabPass','tabTrash'].forEach(function(k){document.getElementById(k).classList.remove('active');});
+ document.getElementById(id).classList.remove('hidden');
+ if(id==='usersCard')document.getElementById('tabUsers').classList.add('active');
+ if(id==='changePassCard')document.getElementById('tabPass').classList.add('active');
+ if(id==='trashCard')document.getElementById('tabTrash').classList.add('active');
 }
-
-function resetAccounts(){
-  localStorage.removeItem('petroyam_session');
-  localStorage.setItem('petroyam_users', JSON.stringify(defaultUsers));
-  users = JSON.parse(JSON.stringify(defaultUsers));
-  alert('تمت استعادة الحسابات: admin و store - جرب الدخول هسه');
-  location.reload();
-}
-function saveAll(){
-  localStorage.setItem('petroyam_users',JSON.stringify(users));
-  localStorage.setItem('petroyam_products',JSON.stringify(products));
-  localStorage.setItem('petroyam_dists',JSON.stringify(dists));
-  localStorage.setItem('petroyam_sales',JSON.stringify(sales));
-  localStorage.setItem('petroyam_trash',JSON.stringify(trash));
-  if(window.saveToCloud) window.saveToCloud();
-}
-function hasPerm(k){
-  if(!currentUser) return false;
-  if(currentUser.role==='مدير') return true;
-  return currentUser.perms && currentUser.perms[k];
-}
+function resetAccounts(){localStorage.removeItem('petroyam_session');localStorage.setItem('petroyam_users',JSON.stringify(defaultUsers));users=JSON.parse(JSON.stringify(defaultUsers));alert('تمت استعادة الحسابات: admin و store');location.reload();}
+function saveAll(){localStorage.setItem('petroyam_users',JSON.stringify(users));localStorage.setItem('petroyam_products',JSON.stringify(products));localStorage.setItem('petroyam_dists',JSON.stringify(dists));localStorage.setItem('petroyam_sales',JSON.stringify(sales));localStorage.setItem('petroyam_trash',JSON.stringify(trash));if(window.saveToCloud)window.saveToCloud();}
+function hasPerm(k){if(!currentUser)return false;if(currentUser.role==='مدير')return true;return currentUser.perms&&currentUser.perms[k];}
 function applyPerms(){
-  document.getElementById('addProductCard').classList.toggle('hidden', !hasPerm('addProduct'));
-  document.getElementById('addDistCard').classList.toggle('hidden', !hasPerm('addDist'));
-  document.getElementById('saleCard').classList.toggle('hidden', !hasPerm('sale'));
-  document.getElementById('salesCard').classList.toggle('hidden', !hasPerm('viewSales'));
-  var showAdmin = hasPerm('manageUsers');
-  document.getElementById('adminPanelCard').classList.toggle('hidden', !showAdmin);
+ document.getElementById('addProductCard').classList.toggle('hidden',!hasPerm('addProduct'));
+ document.getElementById('addDistCard').classList.toggle('hidden',!hasPerm('addDist'));
+ document.getElementById('saleCard').classList.toggle('hidden',!hasPerm('sale'));
+ document.getElementById('salesCard').classList.toggle('hidden',!hasPerm('viewSales'));
+ document.getElementById('adminPanelCard').classList.toggle('hidden',!hasPerm('manageUsers'));
 }
 function login(){
-  let u=document.getElementById('loginUser').value.trim();
-  let p=document.getElementById('loginPass').value.trim();
-  let found=users.find(x=>x.u===u && x.p===p);
-  if(!found){document.getElementById('loginError').innerText='اسم المستخدم أو كلمة المرور غير صحيحة';return;}
-  currentUser=found;
-  localStorage.setItem('petroyam_session',JSON.stringify(found));
-  document.getElementById('loginPage').classList.add('hidden');
-  document.getElementById('appPage').classList.remove('hidden');
-  document.getElementById('welcomeName').innerText='مرحباً '+found.name;
-  applyPerms();
-  render();
+ let u=document.getElementById('loginUser').value.trim();let p=document.getElementById('loginPass').value.trim();
+ let found=users.find(x=>x.u===u&&x.p===p);
+ if(!found){document.getElementById('loginError').innerText='اسم المستخدم أو كلمة المرور غير صحيحة';return;}
+ currentUser=found;localStorage.setItem('petroyam_session',JSON.stringify(found));
+ document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.remove('hidden');
+ document.getElementById('welcomeName').innerText='مرحباً '+found.name;applyPerms();render();
 }
 function logout(){localStorage.removeItem('petroyam_session');location.reload();}
 function addUser(){
-  let u=document.getElementById('newU').value.trim();
-  let n=document.getElementById('newName').value.trim();
-  let p=document.getElementById('newP').value.trim();
-  let r=document.getElementById('newRole').value;
-  if(!u||!p||!n){alert('اكتب اليوزر والاسم والباسورد');return;}
-  if(users.find(x=>x.u===u)){alert('هذا اليوزر موجود، اختر اسم ثاني');return;}
-  let perms={addProduct:document.getElementById('permAddProduct').checked?1:0,addDist:document.getElementById('permAddDist').checked?1:0,sale:document.getElementById('permSale').checked?1:0,delete:document.getElementById('permDelete').checked?1:0,viewSales:document.getElementById('permViewSales').checked?1:0,manageUsers:document.getElementById('permManageUsers').checked?1:0};
-  users.push({u:u,p:p,role:r,name:n,perms:perms});
-  saveAll();render();
-  document.getElementById('newU').value='';document.getElementById('newName').value='';document.getElementById('newP').value='';
-  alert('تمت إضافة المستخدم: '+u);
+ let u=document.getElementById('newU').value.trim();let n=document.getElementById('newName').value.trim();let p=document.getElementById('newP').value.trim();let r=document.getElementById('newRole').value;
+ if(!u||!p||!n){alert('اكتب اليوزر والاسم والباسورد');return;}
+ if(users.find(x=>x.u===u)){alert('هذا اليوزر موجود');return;}
+ let perms={addProduct:document.getElementById('permAddProduct').checked?1:0,addDist:document.getElementById('permAddDist').checked?1:0,sale:document.getElementById('permSale').checked?1:0,delete:document.getElementById('permDelete').checked?1:0,viewSales:document.getElementById('permViewSales').checked?1:0,manageUsers:document.getElementById('permManageUsers').checked?1:0};
+ users.push({u:u,p:p,role:r,name:n,perms:perms});saveAll();render();
+ document.getElementById('newU').value='';document.getElementById('newName').value='';document.getElementById('newP').value='';
+ alert('تمت إضافة المستخدم: '+u);
 }
-function makeTrash(kind, obj, label){
-  let tmp={};
-  tmp['ty'+'pe']=kind;
-  tmp['da'+'ta']=obj;
-  tmp['da'+'te']=new Date().toLocaleString('ar-IQ');
-  tmp['t'+'xt']=label;
-  trash.unshift(tmp);
-}
-function delUser(i){
-  if(users[i].u==='admin'){alert('ما يصير تحذف المدير الرئيسي');return;}
-  if(confirm('تحذف اليوزر '+users[i].u+' ؟ راح يروح للسلة وتكدر ترجعه')){
-    makeTrash('مستخدم', users[i], 'يوزر: '+users[i].u+' - '+users[i].name);
-    users.splice(i,1); saveAll(); render(); alert('تم نقل المستخدم للسلة');
-  }
-}
-function addProduct(){
-  let n=document.getElementById('pName').value.trim();
-  let pr=Number(document.getElementById('pPrice').value);
-  let q=Number(document.getElementById('pQty').value);
-  let note=document.getElementById('pNote').value;
-  if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}
-  products.push({name:n,price:pr,qty:q,note:note});
-  saveAll();render();
-  document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pQty').value='';document.getElementById('pNote').value='';
-  alert('تمت إضافة المنتج');
-}
-function addDist(){
-  let n=document.getElementById('dName').value.trim();
-  let ph=document.getElementById('dPhone').value;
-  let ar=document.getElementById('dArea').value;
-  let note=document.getElementById('dNote').value;
-  if(!n){alert('اكتب اسم الموزع');return;}
-  dists.push({name:n,phone:ph,area:ar,note:note});
-  saveAll();render();
-  document.getElementById('dName').value='';document.getElementById('dPhone').value='';document.getElementById('dArea').value='';document.getElementById('dNote').value='';
-  alert('تمت إضافة الموزع');
-}
-function makeSale(){
-  let pi=document.getElementById('saleProduct').value;
-  let di=document.getElementById('saleDist').value;
-  let q=Number(document.getElementById('saleQty').value);
-  if(pi===''||di===''){alert('اختر المنتج والموزع');return;}
-  if(products[pi].qty<q){alert('الكمية غير متوفرة بالمخزن');return;}
-  products[pi].qty-=q;
-  let total=q*products[pi].price;
-  let s={};
-  s['da'+'te']=new Date().toLocaleString('ar-IQ');
-  s.product=products[pi].name;
-  s.dist=dists[di].name;
-  s.qty=q;
-  s.total=total;
-  sales.unshift(s);
-  saveAll();render();
-  alert('تم البيع بنجاح - المبلغ: '+total);
-}
-function changePass(){
-  let u=document.getElementById('passUser').value;
-  let np=document.getElementById('newPass').value.trim();
-  if(!np){alert('اكتب الباسورد الجديد');return;}
-  let f=users.find(x=>x.u===u); f.p=np; saveAll();
-  document.getElementById('newPass').value='';
-  alert('تم تغيير الباسورد لـ '+u);
-}
-function delProduct(i){
-  if(!hasPerm('delete')){alert('ما عندك صلاحية حذف');return;}
-  if(confirm('حذف المنتج؟ راح يروح للسلة وتكدر ترجعه')){
-    makeTrash('منتج', products[i], products[i].name+' - '+products[i].price);
-    products.splice(i,1);saveAll();render();
-  }
-}
-function delDist(i){
-  if(!hasPerm('delete')){alert('ما عندك صلاحية حذف');return;}
-  if(confirm('حذف الموزع؟ راح يروح للسلة وتكدر ترجعه')){
-    makeTrash('موزع', dists[i], dists[i].name+' - '+(dists[i].phone||''));
-    dists.splice(i,1);saveAll();render();
-  }
-}
-function restoreTrash(i){
-  let t=trash[i];
-  if(t['ty'+'pe']==='منتج') products.push(t['da'+'ta']);
-  if(t['ty'+'pe']==='موزع') dists.push(t['da'+'ta']);
-  if(t['ty'+'pe']==='مستخدم') users.push(t['da'+'ta']);
-  trash.splice(i,1); saveAll(); render(); alert('تم الاسترجاع بنجاح');
-}
-function delTrashFinal(i){
-  if(confirm('حذف نهائي؟ ما راح تكدر ترجعه بعد')){trash.splice(i,1);saveAll();render();}
-}
-function emptyTrash(){
-  if(confirm('تمسح السلة كلها نهائياً؟')){trash=[];saveAll();render();}
-}
+function makeTrash(kind,obj,label){let tmp={};tmp['ty'+'pe']=kind;tmp['da'+'ta']=obj;tmp['da'+'te']=new Date().toLocaleString('ar-IQ');tmp['t'+'xt']=label;trash.unshift(tmp);}
+function delUser(i){if(users[i].u==='admin'){alert('ما يصير تحذف المدير الرئيسي');return;}if(confirm('تحذف اليوزر '+users[i].u+' ؟ راح يروح للسلة')){makeTrash('مستخدم',users[i],'يوزر: '+users[i].u+' - '+users[i].name);users.splice(i,1);saveAll();render();}}
+function addProduct(){let n=document.getElementById('pName').value.trim();let pr=Number(document.getElementById('pPrice').value);let q=Number(document.getElementById('pQty').value);let note=document.getElementById('pNote').value;if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}products.push({name:n,price:pr,qty:q,note:note});saveAll();render();document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pQty').value='';document.getElementById('pNote').value='';alert('تمت إضافة المنتج');}
+function addDist(){let n=document.getElementById('dName').value.trim();let ph=document.getElementById('dPhone').value;let ar=document.getElementById('dArea').value;let note=document.getElementById('dNote').value;if(!n){alert('اكتب اسم الموزع');return;}dists.push({name:n,phone:ph,area:ar,note:note});saveAll();render();document.getElementById('dName').value='';document.getElementById('dPhone').value='';document.getElementById('dArea').value='';document.getElementById('dNote').value='';alert('تمت إضافة الموزع');}
+function makeSale(){let pi=document.getElementById('saleProduct').value;let di=document.getElementById('saleDist').value;let q=Number(document.getElementById('saleQty').value);if(pi===''||di===''){alert('اختر المنتج والموزع');return;}if(products[pi].qty<q){alert('الكمية غير متوفرة بالمخزن');return;}products[pi].qty-=q;let total=q*products[pi].price;let s={};s['da'+'te']=new Date().toLocaleString('ar-IQ');s.product=products[pi].name;s.dist=dists[di].name;s.qty=q;s.total=total;sales.unshift(s);saveAll();render();alert('تم البيع بنجاح - المبلغ: '+total);}
+function changePass(){let u=document.getElementById('passUser').value;let np=document.getElementById('newPass').value.trim();if(!np){alert('اكتب الباسورد الجديد');return;}let f=users.find(x=>x.u===u);f.p=np;saveAll();document.getElementById('newPass').value='';alert('تم تغيير الباسورد لـ '+u);}
+function delProduct(i){if(!hasPerm('delete')){alert('ما عندك صلاحية حذف');return;}if(confirm('حذف المنتج؟ راح يروح للسلة')){makeTrash('منتج',products[i],products[i].name+' - '+products[i].price);products.splice(i,1);saveAll();render();}}
+function delDist(i){if(!hasPerm('delete')){alert('ما عندك صلاحية حذف');return;}if(confirm('حذف الموزع؟ راح يروح للسلة')){makeTrash('موزع',dists[i],dists[i].name+' - '+(dists[i].phone||''));dists.splice(i,1);saveAll();render();}}
+function restoreTrash(i){let t=trash[i];if(t['ty'+'pe']==='منتج')products.push(t['da'+'ta']);if(t['ty'+'pe']==='موزع')dists.push(t['da'+'ta']);if(t['ty'+'pe']==='مستخدم')users.push(t['da'+'ta']);trash.splice(i,1);saveAll();render();alert('تم الاسترجاع بنجاح');}
+function delTrashFinal(i){if(confirm('حذف نهائي؟')){trash.splice(i,1);saveAll();render();}}
+function emptyTrash(){if(confirm('تمسح السلة كلها نهائياً؟')){trash=[];saveAll();render();}}
 function render(){
-  document.getElementById('statProducts').innerText=products.length;
-  document.getElementById('statDist').innerText=dists.length;
-  document.getElementById('statStock').innerText=products.reduce((a,b)=>a+b.qty,0);
-  document.getElementById('statSales').innerText=sales.reduce((a,b)=>a+b.total,0);
-  document.getElementById('usersTable').innerHTML=users.map((u,i)=>{
-    let perms=[]; if(u.perms && u.perms.addProduct)perms.push('منتج'); if(u.perms && u.perms.sale)perms.push('بيع'); if(u.perms && u.perms.delete)perms.push('حذف'); if(u.perms && u.perms.manageUsers)perms.push('إدارة');
-    return `<tr><td><b>${u.u}</b></td><td>${u.name}</td><td><span class="badge">${u.role}</span></td><td>${perms.join(' ، ')||'بدون'}</td><td><button onclick="delUser(${i})" style="background:#dc2626;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer">حذف</button></td></tr>`;
-  }).join('');
-  document.getElementById('passUser').innerHTML=users.map(u=>`<option value="${u.u}">${u.name} - ${u.u}</option>`).join('');
-  document.getElementById('productTable').innerHTML=products.map((p,i)=>`<tr><td>${p.name}</td><td>${p.price}</td><td>${p.qty}</td><td>${p.note||''}</td><td><button onclick="delProduct(${i})" style="background:#dc2626;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer">حذف</button></td></tr>`).join('')||'<tr><td colspan="5">لا توجد منتجات بعد</td></tr>';
-  document.getElementById('distTable').innerHTML=dists.map((d,i)=>`<tr><td>${d.name}</td><td>${d.phone||''}</td><td>${d.area||''}</td><td><button onclick="delDist(${i})" style="background:#dc2626;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer">حذف</button></td></tr>`).join('')||'<tr><td colspan="4">لا يوجد موزعين بعد</td></tr>';
-  document.getElementById('saleProduct').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name} - ${p.price} - متوفر: ${p.qty}</option>`).join('');
-  document.getElementById('saleDist').innerHTML=dists.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('');
-  document.getElementById('salesTable').innerHTML=sales.map(s=>`<tr><td>${s['da'+'te']}</td><td>${s.product}</td><td>${s.dist}</td><td>${s.qty}</td><td>${s.total}</td></tr>`).join('')||'<tr><td colspan="5">لا توجد مبيعات بعد</td></tr>';
-  document.getElementById('trashTable').innerHTML=trash.map((t,i)=>`<tr><td>${t['ty'+'pe']}</td><td>${t['t'+'xt']||''}</td><td>${t['da'+'te']}</td><td><button onclick="restoreTrash(${i})" style="background:#16a34a;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer">استرجاع</button></td><td><button onclick="delTrashFinal(${i})" style="background:#dc2626;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer">حذف نهائي</button></td></tr>`).join('')||'<tr><td colspan="5">السلة فارغة - كلشي محفوظ</td></tr>';
-  updateTotal();
+ document.getElementById('statProducts').innerText=products.length;
+ document.getElementById('statDist').innerText=dists.length;
+ document.getElementById('statStock').innerText=products.reduce((a,b)=>a+b.qty,0);
+ document.getElementById('statSales').innerText=sales.reduce((a,b)=>a+b.total,0);
+ document.getElementById('usersTable').innerHTML=users.map((u,i)=>{let perms=[];if(u.perms&&u.perms.addProduct)perms.push('منتج');if(u.perms&&u.perms.sale)perms.push('بيع');if(u.perms&&u.perms.delete)perms.push('حذف');if(u.perms&&u.perms.manageUsers)perms.push('إدارة');return `<tr><td><b>${u.u}</b></td><td>${u.name}</td><td><span class="badge">${u.role}</span></td><td>${perms.join(' ، ')||'بدون'}</td><td><button onclick="delUser(${i})" class="small-btn" style="background:#DC2626">حذف</button></td></tr>`;}).join('');
+ document.getElementById('passUser').innerHTML=users.map(u=>`<option value="${u.u}">${u.name} - ${u.u}</option>`).join('');
+ document.getElementById('productTable').innerHTML=products.map((p,i)=>`<tr><td>${p.name}</td><td>${p.price}</td><td>${p.qty}</td><td>${p.note||''}</td><td><button onclick="delProduct(${i})" class="small-btn" style="background:#DC2626">حذف</button></td></tr>`).join('')||'<tr><td colspan="5">لا توجد منتجات بعد</td></tr>';
+ document.getElementById('distTable').innerHTML=dists.map((d,i)=>`<tr><td>${d.name}</td><td>${d.phone||''}</td><td>${d.area||''}</td><td><button onclick="delDist(${i})" class="small-btn" style="background:#DC2626">حذف</button></td></tr>`).join('')||'<tr><td colspan="4">لا يوجد موزعين بعد</td></tr>';
+ document.getElementById('saleProduct').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name} - ${p.price} - متوفر: ${p.qty}</option>`).join('');
+ document.getElementById('saleDist').innerHTML=dists.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('');
+ document.getElementById('salesTable').innerHTML=sales.map(s=>`<tr><td>${s['da'+'te']}</td><td>${s.product}</td><td>${s.dist}</td><td>${s.qty}</td><td>${s.total}</td></tr>`).join('')||'<tr><td colspan="5">لا توجد مبيعات بعد</td></tr>';
+ document.getElementById('trashTable').innerHTML=trash.map((t,i)=>`<tr><td>${t['ty'+'pe']}</td><td>${t['t'+'xt']||''}</td><td>${t['da'+'te']}</td><td><button onclick="restoreTrash(${i})" class="small-btn" style="background:#16A34A">استرجاع</button></td><td><button onclick="delTrashFinal(${i})" class="small-btn" style="background:#DC2626">حذف نهائي</button></td></tr>`).join('')||'<tr><td colspan="5">السلة فارغة</td></tr>';
+ updateTotal();
 }
-function updateTotal(){
-  let pi=document.getElementById('saleProduct').value;
-  let q=Number(document.getElementById('saleQty').value||0);
-  if(pi!=='' && products[pi]) document.getElementById('saleTotal').value=q*products[pi].price;
-}
+function updateTotal(){let pi=document.getElementById('saleProduct').value;let q=Number(document.getElementById('saleQty').value||0);if(pi!==''&&products[pi])document.getElementById('saleTotal').value=q*products[pi].price;}
 document.getElementById('saleQty').addEventListener('input',updateTotal);
 document.getElementById('saleProduct').addEventListener('change',updateTotal);
-var savedSession = JSON.parse(localStorage.getItem('petroyam_session')||'null');
-window.addEventListener('load',()=>{
-  if(savedSession){
-    let fresh = users.find(x=>x.u===savedSession.u);
-    currentUser = fresh || savedSession;
-    document.getElementById('loginPage').classList.add('hidden');
-    document.getElementById('appPage').classList.remove('hidden');
-    document.getElementById('welcomeName').innerText='مرحباً '+currentUser.name;
-    applyPerms();
-    render();
-  }
-});
+var savedSession=JSON.parse(localStorage.getItem('petroyam_session')||'null');
+window.addEventListener('load',()=>{if(savedSession){let fresh=users.find(x=>x.u===savedSession.u);currentUser=fresh||savedSession;document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.remove('hidden');document.getElementById('welcomeName').innerText='مرحباً '+currentUser.name;applyPerms();render();}});
 </script>
 
 <script type="module">
-import { initializeApp } from "firebase/app";
-import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "firebase/firestore";
-const firebaseConfig = {
-  apiKey: "AIzaSyBnH7vTF2CWsEDmfaA0VxjpBFgsE1WP-W8",
-  authDomain: "petroyam-b0e46.firebaseapp.com",
-  projectId: "petroyam-b0e46",
-  storageBucket: "petroyam-b0e46.firebasestorage.app",
-  messagingSenderId: "190541817532",
-  appId: "1:190541817532:web:9c750c16f7e8f1fd01d2b9"
-};
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const cloudRef = doc(db, "petroyam", "main");
-let isSaving = false;
-window.saveToCloud = async function(){
-  if(isSaving) return;
-  isSaving = true;
-  try{
-    await setDoc(cloudRef, {users: window.users, products: window.products, dists: window.dists, sales: window.sales, trash: window.trash, updatedAt: new Date().toISOString()});
-    const el = document.getElementById('cloudStatus');
-    if(el) el.innerText = '✅ متصل بالسحابة - محفوظ';
-  }catch(e){ console.log(e); }
-  isSaving = false;
-};
-function applyCloudData(d){
-  if(!d) return;
-  if(d.users) window.users = d.users;
-  if(d.products) window.products = d.products;
-  if(d.dists) window.dists = d.dists;
-  if(d.sales) window.sales = d.sales;
-  if(d.trash) window.trash = d.trash;
-  localStorage.setItem('petroyam_users', JSON.stringify(window.users));
-  localStorage.setItem('petroyam_products', JSON.stringify(window.products));
-  localStorage.setItem('petroyam_dists', JSON.stringify(window.dists));
-  localStorage.setItem('petroyam_sales', JSON.stringify(window.sales));
-  localStorage.setItem('petroyam_trash', JSON.stringify(window.trash));
-  if(window.currentUser) window.render();
-}
-try{
-  const snap = await getDoc(cloudRef);
-  if(snap.exists()){
-    applyCloudData(snap.data());
-    const el = document.getElementById('cloudStatus');
-    if(el) el.innerText = '✅ متصل بالسحابة - تم تحميل البيانات';
-  } else {
-    await window.saveToCloud();
-  }
-}catch(e){
-  const el = document.getElementById('cloudStatus');
-  if(el) el.innerText = '⚠️ شغال من الجهاز فقط - تحقق من النت و Firestore Rules';
-}
-onSnapshot(cloudRef, (snap)=>{
-  if(!snap.exists()) return;
-  applyCloudData(snap.data());
-});
+import {initializeApp} from "firebase/app";import {getFirestore,doc,setDoc,getDoc,onSnapshot} from "firebase/firestore";
+const firebaseConfig={apiKey:"AIzaSyBnH7vTF2CWsEDmfaA0VxjpBFgsE1WP-W8",authDomain:"petroyam-b0e46.firebaseapp.com",projectId:"petroyam-b0e46",storageBucket:"petroyam-b0e46.firebasestorage.app",messagingSenderId:"190541817532",appId:"1:190541817532:web:9c750c16f7e8f1fd01d2b9"};
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);const cloudRef=doc(db,"petroyam","main");let isSaving=false;
+window.saveToCloud=async function(){if(isSaving)return;isSaving=true;try{await setDoc(cloudRef,{users:window.users,products:window.products,dists:window.dists,sales:window.sales,trash:window.trash,updatedAt:new Date().toISOString()});const el=document.getElementById('cloudStatus');if(el)el.innerText='✅ متصل بالسحابة - محفوظ';}catch(e){console.log(e);}isSaving=false;};
+function applyCloudData(d){if(!d)return;if(d.users)window.users=d.users;if(d.products)window.products=d.products;if(d.dists)window.dists=d.dists;if(d.sales)window.sales=d.sales;if(d.trash)window.trash=d.trash;localStorage.setItem('petroyam_users',JSON.stringify(window.users));localStorage.setItem('petroyam_products',JSON.stringify(window.products));localStorage.setItem('petroyam_dists',JSON.stringify(window.dists));localStorage.setItem('petroyam_sales',JSON.stringify(window.sales));localStorage.setItem('petroyam_trash',JSON.stringify(window.trash));if(window.currentUser)window.render();}
+try{const snap=await getDoc(cloudRef);if(snap.exists()){applyCloudData(snap.data());const el=document.getElementById('cloudStatus');if(el)el.innerText='✅ متصل بالسحابة - تم تحميل البيانات';}else{await window.saveToCloud();}}catch(e){const el=document.getElementById('cloudStatus');if(el)el.innerText='⚠️ شغال من الجهاز فقط';}
+onSnapshot(cloudRef,(snap)=>{if(!snap.exists())return;applyCloudData(snap.data());});
 </script>
 </body>
 </html>

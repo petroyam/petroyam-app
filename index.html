@@ -9,20 +9,18 @@
 </script>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
-:root{--gold:#D4AF37;--dark:#0F172A;--card:#111E36;--blue:#0284C7;--green:#16A34A;--orange:#EA580C;--red:#DC2626;--gray:#475569}
+:root{--gold:#D4AF37;--dark:#0F172A;--blue:#0284C7;--green:#16A34A;--orange:#EA580C;--red:#DC2626;--gray:#475569}
 body{margin:0;background:#0B1226 url('background.png') no-repeat center center fixed;background-size:cover;color:#fff;min-height:100vh}
 body::before{content:'';position:fixed;inset:0;background:rgba(3,7,18,.72);z-index:0}
 body>*{position:relative;z-index:1}
 .hidden{display:none!important}
-/* Header */
 header{background:rgba(15,23,42,.95);border-bottom:2px solid var(--gold);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:12px}
 .brand-logo{width:44px;height:44px;background:var(--gold);color:#0F172A;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
-.brand h1{font-size:19px;margin:0;line-height:1.2}
+.brand h1{font-size:19px;margin:0}
 .brand small{color:#CBD5E1;font-size:12px}
 header button{background:var(--red);color:#fff;border:0;padding:9px 18px;border-radius:9px;cursor:pointer;font-weight:bold}
 .container{max-width:1150px;margin:auto;padding:20px}
-/* Cards */
 .card{background:rgba(17,30,54,.94);border:1px solid rgba(212,175,55,.28);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .card h3{margin:0 0 6px;font-size:18px}
 .card p.desc{margin:0 0 14px;color:#CBD5E1;font-size:13px}
@@ -36,7 +34,6 @@ button.btn{background:var(--blue);color:#fff;border:0;padding:12px;border-radius
 table{width:100%;border-collapse:collapse;margin-top:12px}
 th{padding:11px 10px;text-align:right;color:var(--gold);font-size:13px;border-bottom:2px solid rgba(212,175,55,.35)}
 td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
-tr:last-child td{border-bottom:0}
 .small-btn{border:0;padding:6px 12px;border-radius:7px;cursor:pointer;color:#fff;font-weight:bold}
 .login-box{max-width:430px;margin:55px auto}
 .logo{text-align:center;font-size:34px;font-weight:900;color:var(--gold);letter-spacing:2px}
@@ -54,6 +51,7 @@ tr:last-child td{border-bottom:0}
 .admin-tabs button{flex:1;min-width:140px;background:#1E293B;color:#fff;border:1px solid var(--gold);padding:12px;border-radius:10px;cursor:pointer;font-weight:bold}
 .admin-tabs button.active{background:var(--gold);color:#0F172A}
 .section-title{border-right:4px solid var(--gold);padding-right:10px}
+.sale-card{border:2px solid var(--gold)!important;background:rgba(20,35,65,.97)!important}
 </style>
 </head>
 <body>
@@ -61,7 +59,7 @@ tr:last-child td{border-bottom:0}
 <div id="loginPage" class="container">
   <div class="card login-box">
     <div class="logo">PETROYAM</div>
-    <div class="sub">نظام إدارة المخزن والمبيعات والفواتير</div>
+    <div class="sub">نظام إدارة المخزن والمبيعات</div>
     <label>اسم المستخدم</label>
     <input id="loginUser" placeholder="اسم المستخدم">
     <label>كلمة المرور</label>
@@ -75,19 +73,12 @@ tr:last-child td{border-bottom:0}
 
 <div id="appPage" class="hidden">
 <header>
-  <div class="brand">
-    <div class="brand-logo">P</div>
-    <div><h1>PETROYAM</h1><small>نظام إدارة المخزن والمبيعات</small></div>
-  </div>
-  <div style="display:flex;align-items:center;gap:12px">
-    <span id="welcomeName" style="font-size:14px"></span>
-    <button onclick="logout()">خروج</button>
-  </div>
+  <div class="brand"><div class="brand-logo">P</div><div><h1>PETROYAM</h1><small>نظام إدارة المخزن والمبيعات</small></div></div>
+  <div style="display:flex;align-items:center;gap:12px"><span id="welcomeName" style="font-size:14px"></span><button onclick="logout()">خروج</button></div>
 </header>
 
 <div class="container">
 
-  <!-- لوحة الأرقام -->
   <div class="card">
     <h3 class="section-title">📊 لوحة التحكم</h3>
     <p class="desc">نظرة سريعة على شغل اليوم</p>
@@ -99,78 +90,10 @@ tr:last-child td{border-bottom:0}
     </div>
   </div>
 
-  <!-- صلاحيات الأدمن -->
-  <div id="adminPanelCard" class="card hidden">
-    <h3 class="section-title">👑 صلاحيات الأدمن</h3>
-    <p class="desc">كل أدوات الإدارة في مكان واحد</p>
-    <div class="admin-tabs">
-      <button id="tabUsers" onclick="showAdminSection('usersCard')">👑 إدارة المستخدمين</button>
-      <button id="tabPass" onclick="showAdminSection('changePassCard')">🔐 تغيير الباسوردات</button>
-      <button id="tabTrash" onclick="showAdminSection('trashCard')">🗑️ سلة المحذوفات</button>
-    </div>
-    <div id="usersCard" class="hidden">
-      <h3>إدارة المستخدمين والصلاحيات</h3>
-      <div class="grid">
-        <div><label>اسم المستخدم (للدخول)</label><input id="newU" placeholder="مثال: amin"></div>
-        <div><label>الاسم الكامل</label><input id="newName" placeholder="مثال: أمين المخزن"></div>
-        <div><label>كلمة المرور</label><input id="newP" placeholder="الباسورد"></div>
-        <div><label>الدور</label><select id="newRole"><option value="مدير">مدير</option><option value="أمين مخزن">أمين مخزن</option><option value="موظف">موظف</option><option value="موزع">موزع</option></select></div>
-      </div>
-      <label style="display:block;margin-top:10px">الصلاحيات:</label>
-      <div class="perm">
-        <label><input type="checkbox" id="permAddProduct" checked> إضافة منتج</label>
-        <label><input type="checkbox" id="permAddDist" checked> إضافة موزع</label>
-        <label><input type="checkbox" id="permSale" checked> بيع</label>
-        <label><input type="checkbox" id="permDelete"> حذف</label>
-        <label><input type="checkbox" id="permViewSales" checked> مشاهدة المبيعات</label>
-        <label><input type="checkbox" id="permManageUsers"> إدارة المستخدمين</label>
-      </div>
-      <button class="btn btn-green" onclick="addUser()">➕ إضافة مستخدم جديد</button>
-      <table><thead><tr><th>اليوزر</th><th>الاسم</th><th>الدور</th><th>الصلاحيات</th><th>حذف</th></tr></thead><tbody id="usersTable"></tbody></table>
-    </div>
-    <div id="changePassCard" class="hidden">
-      <h3>تغيير الباسوردات</h3>
-      <div class="grid">
-        <div><label>اختر الحساب</label><select id="passUser"></select></div>
-        <div><label>الباسورد الجديد</label><input id="newPass" placeholder="الباسورد الجديد"></div>
-      </div>
-      <button class="btn btn-red" onclick="changePass()">تغيير الباسورد</button>
-    </div>
-    <div id="trashCard" class="hidden">
-      <h3>سلة المحذوفات</h3>
-      <p class="desc">كلشي تحذفه ينحفظ هنا وتكدر ترجعه</p>
-      <table><thead><tr><th>النوع</th><th>التفاصيل</th><th>تاريخ الحذف</th><th>استرجاع</th><th>حذف نهائي</th></tr></thead><tbody id="trashTable"></tbody></table>
-      <button class="btn btn-gray" onclick="emptyTrash()">تفريغ السلة نهائياً</button>
-    </div>
-  </div>
-
-  <!-- إضافة منتج -->
-  <div id="addProductCard" class="card hidden">
-    <h3 class="section-title">➕ إضافة منتج جديد</h3>
-    <div class="grid">
-      <div><label>اسم المنتج</label><input id="pName" placeholder="مثال: زيت محرك"></div>
-      <div><label>سعر الكارتون</label><input id="pPrice" type="number" placeholder="0"></div>
-      <div><label>الكمية بالمخزن</label><input id="pQty" type="number" placeholder="0"></div>
-      <div><label>ملاحظات</label><input id="pNote" placeholder="اختياري"></div>
-    </div>
-    <button class="btn btn-green" onclick="addProduct()">إضافة المنتج</button>
-  </div>
-
-  <!-- إضافة موزع -->
-  <div id="addDistCard" class="card hidden">
-    <h3 class="section-title">👤 إضافة موزع جديد</h3>
-    <div class="grid">
-      <div><label>اسم الموزع</label><input id="dName" placeholder="اسم الموزع"></div>
-      <div><label>رقم الهاتف</label><input id="dPhone" placeholder="07xxxxxxxxx"></div>
-      <div><label>المنطقة</label><input id="dArea" placeholder="المنطقة"></div>
-      <div><label>ملاحظات</label><input id="dNote" placeholder="اختياري"></div>
-    </div>
-    <button class="btn btn-orange" onclick="addDist()">إضافة الموزع</button>
-  </div>
-
-  <!-- بيع -->
-  <div id="saleCard" class="card">
+  <!-- بيع منتج - أول شي للكل -->
+  <div id="saleCard" class="card sale-card">
     <h3 class="section-title">🛒 بيع منتج</h3>
+    <p class="desc">اختر المنتج والموزع واكد البيع</p>
     <div class="grid">
       <div><label>اختر المنتج</label><select id="saleProduct"></select></div>
       <div><label>اختر الموزع</label><select id="saleDist"></select></div>
@@ -195,6 +118,78 @@ tr:last-child td{border-bottom:0}
     <table><thead><tr><th>التاريخ</th><th>المنتج</th><th>الموزع</th><th>الكمية</th><th>المبلغ</th></tr></thead><tbody id="salesTable"></tbody></table>
   </div>
 
+  <!-- صلاحيات الأدمن - بس للمدير -->
+  <div id="adminPanelCard" class="card hidden">
+    <h3 class="section-title">👑 صلاحيات الأدمن</h3>
+    <p class="desc">هاي الأقسام بس للمدير، اختر واحد منهن</p>
+    <div class="admin-tabs">
+      <button id="tabAddProduct" onclick="showAdminSection('addProductCard')">➕ إضافة منتج</button>
+      <button id="tabAddDist" onclick="showAdminSection('addDistCard')">👤 إضافة موزع</button>
+      <button id="tabUsers" onclick="showAdminSection('usersCard')">👑 إدارة المستخدمين</button>
+      <button id="tabPass" onclick="showAdminSection('changePassCard')">🔐 تغيير الباسوردات</button>
+      <button id="tabTrash" onclick="showAdminSection('trashCard')">🗑️ سلة المحذوفات</button>
+    </div>
+
+    <div id="addProductCard" class="hidden">
+      <h3>إضافة منتج جديد</h3>
+      <div class="grid">
+        <div><label>اسم المنتج</label><input id="pName" placeholder="مثال: زيت محرك"></div>
+        <div><label>سعر الكارتون</label><input id="pPrice" type="number" placeholder="0"></div>
+        <div><label>الكمية بالمخزن</label><input id="pQty" type="number" placeholder="0"></div>
+        <div><label>ملاحظات</label><input id="pNote" placeholder="اختياري"></div>
+      </div>
+      <button class="btn btn-green" onclick="addProduct()">إضافة المنتج</button>
+    </div>
+
+    <div id="addDistCard" class="hidden">
+      <h3>إضافة موزع جديد</h3>
+      <div class="grid">
+        <div><label>اسم الموزع</label><input id="dName" placeholder="اسم الموزع"></div>
+        <div><label>رقم الهاتف</label><input id="dPhone" placeholder="07xxxxxxxxx"></div>
+        <div><label>المنطقة</label><input id="dArea" placeholder="المنطقة"></div>
+        <div><label>ملاحظات</label><input id="dNote" placeholder="اختياري"></div>
+      </div>
+      <button class="btn btn-orange" onclick="addDist()">إضافة الموزع</button>
+    </div>
+
+    <div id="usersCard" class="hidden">
+      <h3>إدارة المستخدمين والصلاحيات</h3>
+      <div class="grid">
+        <div><label>اسم المستخدم (للدخول)</label><input id="newU" placeholder="مثال: amin"></div>
+        <div><label>الاسم الكامل</label><input id="newName" placeholder="مثال: أمين المخزن"></div>
+        <div><label>كلمة المرور</label><input id="newP" placeholder="الباسورد"></div>
+        <div><label>الدور</label><select id="newRole"><option value="مدير">مدير</option><option value="أمين مخزن">أمين مخزن</option><option value="موظف">موظف</option><option value="موزع">موزع</option></select></div>
+      </div>
+      <label style="display:block;margin-top:10px">الصلاحيات:</label>
+      <div class="perm">
+        <label><input type="checkbox" id="permAddProduct" checked> إضافة منتج</label>
+        <label><input type="checkbox" id="permAddDist" checked> إضافة موزع</label>
+        <label><input type="checkbox" id="permSale" checked> بيع</label>
+        <label><input type="checkbox" id="permDelete"> حذف</label>
+        <label><input type="checkbox" id="permViewSales" checked> مشاهدة المبيعات</label>
+        <label><input type="checkbox" id="permManageUsers"> إدارة المستخدمين</label>
+      </div>
+      <button class="btn btn-green" onclick="addUser()">➕ إضافة مستخدم جديد</button>
+      <table><thead><tr><th>اليوزر</th><th>الاسم</th><th>الدور</th><th>الصلاحيات</th><th>حذف</th></tr></thead><tbody id="usersTable"></tbody></table>
+    </div>
+
+    <div id="changePassCard" class="hidden">
+      <h3>تغيير الباسوردات</h3>
+      <div class="grid">
+        <div><label>اختر الحساب</label><select id="passUser"></select></div>
+        <div><label>الباسورد الجديد</label><input id="newPass" placeholder="الباسورد الجديد"></div>
+      </div>
+      <button class="btn btn-red" onclick="changePass()">تغيير الباسورد</button>
+    </div>
+
+    <div id="trashCard" class="hidden">
+      <h3>سلة المحذوفات</h3>
+      <p class="desc">كلشي تحذفه ينحفظ هنا وتكدر ترجعه</p>
+      <table><thead><tr><th>النوع</th><th>التفاصيل</th><th>تاريخ الحذف</th><th>استرجاع</th><th>حذف نهائي</th></tr></thead><tbody id="trashTable"></tbody></table>
+      <button class="btn btn-gray" onclick="emptyTrash()">تفريغ السلة نهائياً</button>
+    </div>
+  </div>
+
 </div>
 </div>
 
@@ -214,9 +209,11 @@ var sales=JSON.parse(localStorage.getItem('petroyam_sales'))||[];
 var trash=JSON.parse(localStorage.getItem('petroyam_trash'))||[];
 var currentUser=null;
 function showAdminSection(id){
- ['usersCard','changePassCard','trashCard'].forEach(function(k){document.getElementById(k).classList.add('hidden');});
- ['tabUsers','tabPass','tabTrash'].forEach(function(k){document.getElementById(k).classList.remove('active');});
+ ['addProductCard','addDistCard','usersCard','changePassCard','trashCard'].forEach(function(k){document.getElementById(k).classList.add('hidden');});
+ ['tabAddProduct','tabAddDist','tabUsers','tabPass','tabTrash'].forEach(function(k){document.getElementById(k).classList.remove('active');});
  document.getElementById(id).classList.remove('hidden');
+ if(id==='addProductCard')document.getElementById('tabAddProduct').classList.add('active');
+ if(id==='addDistCard')document.getElementById('tabAddDist').classList.add('active');
  if(id==='usersCard')document.getElementById('tabUsers').classList.add('active');
  if(id==='changePassCard')document.getElementById('tabPass').classList.add('active');
  if(id==='trashCard')document.getElementById('tabTrash').classList.add('active');
@@ -225,8 +222,6 @@ function resetAccounts(){localStorage.removeItem('petroyam_session');localStorag
 function saveAll(){localStorage.setItem('petroyam_users',JSON.stringify(users));localStorage.setItem('petroyam_products',JSON.stringify(products));localStorage.setItem('petroyam_dists',JSON.stringify(dists));localStorage.setItem('petroyam_sales',JSON.stringify(sales));localStorage.setItem('petroyam_trash',JSON.stringify(trash));if(window.saveToCloud)window.saveToCloud();}
 function hasPerm(k){if(!currentUser)return false;if(currentUser.role==='مدير')return true;return currentUser.perms&&currentUser.perms[k];}
 function applyPerms(){
- document.getElementById('addProductCard').classList.toggle('hidden',!hasPerm('addProduct'));
- document.getElementById('addDistCard').classList.toggle('hidden',!hasPerm('addDist'));
  document.getElementById('saleCard').classList.toggle('hidden',!hasPerm('sale'));
  document.getElementById('salesCard').classList.toggle('hidden',!hasPerm('viewSales'));
  document.getElementById('adminPanelCard').classList.toggle('hidden',!hasPerm('manageUsers'));

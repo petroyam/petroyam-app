@@ -49,8 +49,6 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
 .admin-tabs button.active{background:var(--gold);color:#0F172A}
 .section-title{border-right:4px solid var(--gold);padding-right:10px}
 .sale-card{border:2px solid var(--gold)!important;background:rgba(20,35,65,.97)!important}
-
-/* ===== إصلاح عرض الموبايل - الجدول يصير كارتات ===== */
 .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:700px){
   .table-wrap{overflow:visible}
@@ -109,7 +107,9 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
   </div>
 
   <div class="card"><h3 class="section-title">📦 المنتجات والمخزون</h3>
+    <p class="desc">المنتجات موجودة جاهزة، اضغط ✏️ تعديل لتغيير السعر والكمية فقط</p>
     <div class="table-wrap"><table><thead><tr id="productHead"></tr></thead><tbody id="productTable"></tbody></table></div>
+    <button class="btn btn-gray" onclick="resetDefaultProducts()" style="font-size:13px;margin-top:12px">↩️ استعادة قائمة المنتجات الافتراضية</button>
   </div>
 
   <div class="card"><h3 class="section-title">👥 الموزعين</h3>
@@ -135,7 +135,7 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
       <h3 id="productFormTitle">إضافة منتج جديد</h3>
       <p class="desc" id="editingProductNote" style="color:#FBBF24"></p>
       <div class="grid">
-        <div><label>اسم المنتج</label><input id="pName" placeholder="مثال: زيت محرك"></div>
+        <div><label>اسم المنتج</label><input id="pName" placeholder="مثال: PRIME 5W-30"></div>
         <div><label>سعر الكارتون</label><input id="pPrice" type="number" placeholder="0"></div>
         <div><label>الكمية بالمخزن</label><input id="pQty" type="number" placeholder="0"></div>
         <div><label>الخصم % (مثلا 10)</label><input id="pDiscount" type="number" placeholder="0" value="0"></div>
@@ -203,18 +203,39 @@ var defaultUsers=[
  {u:'admin',p:'Mah@MM@8166@540',role:'مدير',name:'محمود - المدير',perms:{addProduct:1,addDist:1,sale:1,delete:1,viewSales:1,manageUsers:1}},
  {u:'store',p:'Pm@368@357@?!',role:'أمين مخزن',name:'أمين المخزن',perms:{addProduct:1,addDist:1,sale:1,delete:0,viewSales:1,manageUsers:0}}
 ];
+// ===== المنتجات الافتراضية - كل منتجات PetroYAM =====
+var defaultProducts=[
+ {name:'PRIME 5W-30 - API SP - 5L',price:0,qty:0,discount:0,note:'بنزين - 5 لتر'},
+ {name:'ELITE 5W-20 - API SP - 5L',price:0,qty:0,discount:0,note:'بنزين - 5 لتر'},
+ {name:'LEGEND 20W-50 - API SL - 5L',price:0,qty:0,discount:0,note:'بنزين - 5 لتر'},
+ {name:'POWER 10W-30 - API SN - 5L',price:0,qty:0,discount:0,note:'بنزين - 5 لتر'},
+ {name:'ULTRA 0W-20 - API SP - 5L',price:0,qty:0,discount:0,note:'بنزين - 5 لتر - SOON'},
+ {name:'TITAN 0W-16 - API SP - 5L',price:0,qty:0,discount:0,note:'بنزين - 5 لتر - SOON'},
+ {name:'ECO HYBRID 0W-16 - API SP - 5L',price:0,qty:0,discount:0,note:'بنزين - 5 لتر - SOON'},
+ {name:'LEGEND 4T 20W-50 - API SL / JASO MA2 - 1L',price:0,qty:0,discount:0,note:'دراجات - 1 لتر - SOON'},
+ {name:'SUPER DUTY 15W-40 - API CI-4 - 6L',price:0,qty:0,discount:0,note:'ديزل - 6 لتر - SOON'},
+ {name:'HEAVY DUTY 20W-50 - API CH-4 - 6L',price:0,qty:0,discount:0,note:'ديزل - 6 لتر - SOON'},
+ {name:'SUPER DUTY 15W-40 - API CI-4 - 25L',price:0,qty:0,discount:0,note:'ديزل - 25 لتر - SOON'},
+ {name:'HEAVY DUTY 20W-50 - API CH-4 - 25L',price:0,qty:0,discount:0,note:'ديزل - 25 لتر - SOON'},
+ {name:'MONO DUTY HD SAE-50 - API CH-4 - 25L',price:0,qty:0,discount:0,note:'ديزل - 25 لتر - SOON'}
+];
 var users=JSON.parse(localStorage.getItem('petroyam_users'))||defaultUsers;
 var _s=users.find(x=>x.u==='store'); if(_s){_s.p='Pm@368@357@?!';}
 var _a=users.find(x=>x.u==='admin'); if(_a){_a.p='Mah@MM@8166@540'; _a.perms={addProduct:1,addDist:1,sale:1,delete:1,viewSales:1,manageUsers:1};}
 users=users.filter(x=>x.u!=='amin');
 localStorage.setItem('petroyam_users',JSON.stringify(users));
-var products=JSON.parse(localStorage.getItem('petroyam_products'))||[];
+// اذا المخزن فارغ، نعبيه بالمنتجات الافتراضية
+var _savedProducts=JSON.parse(localStorage.getItem('petroyam_products'));
+var products=(_savedProducts && _savedProducts.length>0) ? _savedProducts : JSON.parse(JSON.stringify(defaultProducts));
+localStorage.setItem('petroyam_products',JSON.stringify(products));
 var dists=JSON.parse(localStorage.getItem('petroyam_dists'))||[];
 var sales=JSON.parse(localStorage.getItem('petroyam_sales'))||[];
 var trash=JSON.parse(localStorage.getItem('petroyam_trash'))||[];
 var currentUser=null;
 var editingUserIndex=-1;
 var editingProductIndex=-1;
+
+function resetDefaultProducts(){ if(!confirm('ترجع قائمة المنتجات الافتراضية؟ الكميات والأسعار الحالية راح تنمسح')) return; products=JSON.parse(JSON.stringify(defaultProducts)); saveAll(); render(); alert('تمت استعادة المنتجات الـ 13'); }
 
 function getFinalPrice(p){ let d=Number(p.discount||0); if(d<0)d=0; if(d>100)d=100; return p.price * (1 - d/100); }
 function canEditProduct(){ return hasPerm('manageUsers') || hasPerm('addProduct'); }
@@ -275,16 +296,12 @@ function render(){
  document.getElementById('statSales').innerText=sales.reduce((a,b)=>a+b.total,0);
  document.getElementById('usersTable').innerHTML=users.map((u,i)=>{let perms=[];if(u.perms&&u.perms.addProduct)perms.push('منتج');if(u.perms&&u.perms.sale)perms.push('بيع');if(u.perms&&u.perms.delete)perms.push('حذف');if(u.perms&&u.perms.manageUsers)perms.push('إدارة');return `<tr><td data-label="اليوزر"><b>${u.u}</b></td><td data-label="الاسم">${u.name}</td><td data-label="الدور"><span class="badge">${u.role}</span></td><td data-label="الصلاحيات">${perms.join(' ، ')||'بدون صلاحيات'}</td><td data-label="تعديل"><button onclick="editUser(${i})" class="small-btn" style="background:#0284C7">✏️ تعديل</button></td><td data-label="حذف"><button onclick="delUser(${i})" class="small-btn" style="background:#DC2626">حذف</button></td></tr>`;}).join('');
  document.getElementById('passUser').innerHTML=users.map(u=>`<option value="${u.u}">${u.name} - ${u.u}</option>`).join('');
-
- // هاي النقطة المهمة: الأزرار تطلع بس للي عنده صلاحية
  let showEdit=canEditProduct();
  let showDel=canDelete();
  document.getElementById('productHead').innerHTML=`<th>المنتج</th><th>السعر الأصلي</th><th>الخصم</th><th>السعر بعد الخصم</th><th>الكمية</th><th>ملاحظات</th>${showEdit?'<th>تعديل</th>':''}${showDel?'<th>حذف</th>':''}`;
  document.getElementById('productTable').innerHTML=products.map((p,i)=>{let finalP=getFinalPrice(p);let discTxt=(p.discount&&p.discount>0)?`<span class="badge-green">-${p.discount}%</span>`:'-';return `<tr><td data-label="المنتج">${p.name}</td><td data-label="السعر الأصلي">${p.price}</td><td data-label="الخصم">${discTxt}</td><td data-label="السعر بعد الخصم"><b style="color:#D4AF37">${finalP}</b></td><td data-label="الكمية">${p.qty}</td><td data-label="ملاحظات">${p.note||''}</td>${showEdit?`<td data-label="تعديل"><button onclick="editProduct(${i})" class="small-btn" style="background:#0284C7">✏️ تعديل</button></td>`:''}${showDel?`<td data-label="حذف"><button onclick="delProduct(${i})" class="small-btn" style="background:#DC2626">حذف</button></td>`:''}</tr>`;}).join('')||`<tr><td>لا توجد منتجات بعد</td></tr>`;
-
  document.getElementById('distHead').innerHTML=`<th>الاسم</th><th>الهاتف</th><th>المنطقة</th>${showDel?'<th>حذف</th>':''}`;
  document.getElementById('distTable').innerHTML=dists.map((d,i)=>`<tr><td data-label="الاسم">${d.name}</td><td data-label="الهاتف">${d.phone||''}</td><td data-label="المنطقة">${d.area||''}</td>${showDel?`<td data-label="حذف"><button onclick="delDist(${i})" class="small-btn" style="background:#DC2626">حذف</button></td>`:''}</tr>`).join('')||'<tr><td>لا يوجد موزعين بعد</td></tr>';
-
  document.getElementById('saleProduct').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name} - ${getFinalPrice(p)} ${p.discount>0?'(خصم '+p.discount+'%)':''} - متوفر: ${p.qty}</option>`).join('');
  document.getElementById('saleDist').innerHTML=dists.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('');
  document.getElementById('salesTable').innerHTML=sales.map(s=>`<tr><td data-label="التاريخ">${s['da'+'te']}</td><td data-label="المنتج">${s.product}</td><td data-label="الموزع">${s.dist}</td><td data-label="الكمية">${s.qty}</td><td data-label="المبلغ">${s.total}</td></tr>`).join('')||'<tr><td>لا توجد مبيعات بعد</td></tr>';

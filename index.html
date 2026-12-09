@@ -122,7 +122,7 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
     <div class="grid">
       <div><label>من تاريخ</label><input id="repFrom" type="date"></div>
       <div><label>إلى تاريخ</label><input id="repTo" type="date"></div>
-      <div><label>اختر الموزع (للتقرير الخاص بالموزع)</label><select id="repDist"><option value="all">كل الموزعين</option></select></div>
+      <div><label>اختر الموزع</label><select id="repDist"><option value="all">كل الموزعين</option></select></div>
       <div><label>نوع التقرير</label><select id="repType"><option value="all">كل المبيعات بالفترة</option><option value="dist">مبيعات موزع محدد</option></select></div>
     </div>
     <div class="grid">
@@ -148,8 +148,8 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
   </div>
 
   <div id="adminPanelCard" class="card hidden">
-    <h3 class="section-title">👑 صلاحيات الأدمن</h3>
-    <p class="desc">الصلاحيات يضيفها الادمن فقط - لا أمين مخزن ولا موظف يقدر يعدل صلاحيات</p>
+    <h3 class="section-title">👑 صلاحيات الأدمن - الادمن فقط</h3>
+    <p class="desc">هذا القسم لا يظهر أبداً لأمين المخزن أو الموظف، حتى لو دوره مدير</p>
     <div class="admin-tabs">
       <button id="tabAddProduct" onclick="showAdminSection('addProductCard')">➕ إضافة / تعديل منتج</button>
       <button id="tabAddDist" onclick="showAdminSection('addDistCard')">👤 إضافة موزع</button>
@@ -183,7 +183,7 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
     <div id="usersCard" class="hidden">
       <h3 id="userFormTitle">إدارة المستخدمين والصلاحيات - الادمن فقط</h3>
       <p class="desc" id="editingNote" style="color:#FBBF24"></p>
-      <div style="background:rgba(220,38,38,.15);padding:12px;border-radius:10px;margin-bottom:12px;font-size:13px">⚠️ هاي الصفحة بس للادمن. إذا مو ادمن، ما راح تقدر تضيف أو تعدل صلاحية لأي شخص.</div>
+      <div style="background:rgba(220,38,38,.15);padding:12px;border-radius:10px;margin-bottom:12px;font-size:13px">⚠️ هاي الصفحة بس للادمن.</div>
       <div class="grid">
         <div><label>اسم المستخدم</label><input id="newU" placeholder="مثال: amin"></div>
         <div><label>الاسم الكامل</label><input id="newName" placeholder="مثال: أمين المخزن"></div>
@@ -233,7 +233,7 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
       </div>
       <div id="invoiceContent"></div>
     </div>
-    <div class="no-print" style="display:flex;gap:10px;margin-top:15px">
+    <div style="display:flex;gap:10px;margin-top:15px">
       <button class="btn btn-green" onclick="doPrintInvoice()" style="flex:1">🖨️ طباعة</button>
       <button class="btn btn-gray" onclick="closeInvoice()" style="flex:1">إغلاق</button>
     </div>
@@ -260,12 +260,13 @@ var defaultProducts=[
  {name:'HEAVY DUTY 20W-50 - API CH-4 - 25L',price:0,qty:0,discount:0,note:'ديزل - 25 لتر - SOON'},
  {name:'MONO DUTY HD SAE-50 - API CH-4 - 25L',price:0,qty:0,discount:0,note:'ديزل - 25 لتر - SOON'}
 ];
-var users=JSON.parse(localStorage.getItem('petroyam_users'))||defaultUsers;
-var _s=users.find(x=>x.u==='store'); if(_s){_s.p='Pm@368@357@?!'; _s.perms={addProduct:1,addDist:1,sale:1,delete:0,viewSales:1,viewReports:0,clearSales:0,resetProducts:0,manageUsers:0};}
+var users=JSON.parse(localStorage.getItem('petroyam_users'))||JSON.parse(JSON.stringify(defaultUsers));
+// === إصلاح مهم: نرجع store لدوره الأصلي، ونمنع دور مدير من فتح كل الصلاحيات ===
+var _s=users.find(x=>x.u==='store');
+if(_s){ _s.p='Pm@368@357@?!'; _s.role='أمين مخزن'; _s.perms={addProduct:1,addDist:1,sale:1,delete:0,viewSales:1,viewReports:0,clearSales:0,resetProducts:0,manageUsers:0}; }
 var _a=users.find(x=>x.u==='admin'); if(_a){_a.p='Mah@MM@8166@540'; _a.perms={addProduct:1,addDist:1,sale:1,delete:1,viewSales:1,viewReports:1,clearSales:1,resetProducts:1,manageUsers:1};}
 users=users.filter(x=>x.u!=='amin');
-// ترقية المستخدمين القدامى - نضيف الصلاحيات الجديدة = 0 حتى الادمن هو اللي ينطيها
-users.forEach(u=>{ if(!u.perms) u.perms={}; if(u.perms.viewReports===undefined) u.perms.viewReports=0; if(u.perms.clearSales===undefined) u.perms.clearSales=0; if(u.perms.resetProducts===undefined) u.perms.resetProducts=0; });
+users.forEach(u=>{ if(!u.perms) u.perms={}; if(u.u!=='admin'){ if(u.perms.viewReports===undefined) u.perms.viewReports=0; if(u.perms.clearSales===undefined) u.perms.clearSales=0; if(u.perms.resetProducts===undefined) u.perms.resetProducts=0; }});
 localStorage.setItem('petroyam_users',JSON.stringify(users));
 var _savedProducts=JSON.parse(localStorage.getItem('petroyam_products'));
 var products=(_savedProducts && _savedProducts.length>0) ? _savedProducts : JSON.parse(JSON.stringify(defaultProducts));
@@ -278,14 +279,16 @@ var editingUserIndex=-1;
 var editingProductIndex=-1;
 
 function isAdmin(){ return currentUser && currentUser.u==='admin'; }
-function resetDefaultProducts(){ if(!hasPerm('resetProducts')){alert('ما عندك صلاحية استعادة المنتجات - بس الادمن ينطيها');return;} if(!confirm('ترجع قائمة المنتجات الافتراضية؟ الكميات والأسعار الحالية راح تنمسح')) return; products=JSON.parse(JSON.stringify(defaultProducts)); saveAll(); render(); alert('تمت استعادة المنتجات الـ 13'); }
-function clearSales(){ if(!hasPerm('clearSales')){alert('ما عندك صلاحية تصفير المبيعات - بس الادمن ينطيها');return;} if(!confirm('متأكد تريد تصفير إجمالي المبيعات؟ راح ينمسح سجل المبيعات كله')) return; sales=[]; saveAll(); render(); alert('تم التصفير - إجمالي المبيعات هسه 0'); }
+// === الإصلاح الأساسي: بس admin عنده كل الصلاحيات، الدور ما له أي تأثير ===
+function hasPerm(k){ if(!currentUser) return false; if(currentUser.u==='admin') return true; return !!(currentUser.perms && currentUser.perms[k]); }
+
+function resetDefaultProducts(){ if(!hasPerm('resetProducts')){alert('ما عندك صلاحية استعادة المنتجات - بس الادمن ينطيها');return;} if(!confirm('ترجع قائمة المنتجات الافتراضية؟')) return; products=JSON.parse(JSON.stringify(defaultProducts)); saveAll(); render(); alert('تمت استعادة المنتجات الـ 13'); }
+function clearSales(){ if(!hasPerm('clearSales')){alert('ما عندك صلاحية تصفير المبيعات - بس الادمن ينطيها');return;} if(!confirm('متأكد تريد تصفير إجمالي المبيعات؟')) return; sales=[]; saveAll(); render(); alert('تم التصفير - إجمالي المبيعات هسه 0'); }
 function getFinalPrice(p){ let d=Number(p.discount||0); if(d<0)d=0; if(d>100)d=100; return p.price * (1 - d/100); }
-function canEditProduct(){ return hasPerm('manageUsers') || hasPerm('addProduct'); }
+function canEditProduct(){ return hasPerm('addProduct'); }
 function canDelete(){ return hasPerm('delete'); }
 function showAdminSection(id){
- // إدارة المستخدمين والباسوردات بس للادمن
- if((id==='usersCard'||id==='changePassCard') && !isAdmin()){ alert('هذا القسم بس للادمن'); return; }
+ if(!isAdmin()){ alert('هذا القسم بس للادمن'); return; }
  ['addProductCard','addDistCard','usersCard','changePassCard','trashCard'].forEach(function(k){document.getElementById(k).classList.add('hidden');});
  ['tabAddProduct','tabAddDist','tabUsers','tabPass','tabTrash'].forEach(function(k){document.getElementById(k).classList.remove('active');});
  document.getElementById(id).classList.remove('hidden');
@@ -297,19 +300,14 @@ function showAdminSection(id){
 }
 function resetAccounts(){localStorage.removeItem('petroyam_session');localStorage.setItem('petroyam_users',JSON.stringify(defaultUsers));users=JSON.parse(JSON.stringify(defaultUsers));alert('تمت استعادة الحسابات: admin و store');location.reload();}
 function saveAll(){localStorage.setItem('petroyam_users',JSON.stringify(users));localStorage.setItem('petroyam_products',JSON.stringify(products));localStorage.setItem('petroyam_dists',JSON.stringify(dists));localStorage.setItem('petroyam_sales',JSON.stringify(sales));localStorage.setItem('petroyam_trash',JSON.stringify(trash));if(window.saveToCloud)window.saveToCloud();}
-function hasPerm(k){ if(!currentUser) return false; if(currentUser.u==='admin') return true; return currentUser.perms && currentUser.perms[k]; }
 function applyPerms(){
  document.getElementById('saleCard').classList.toggle('hidden',!hasPerm('sale'));
  document.getElementById('salesCard').classList.toggle('hidden',!hasPerm('viewSales'));
  document.getElementById('reportCard').classList.toggle('hidden',!hasPerm('viewReports'));
- // الادمن بانل يظهر للي عنده إدارة مستخدمين أو إضافة منتج/موزع، بس إدارة المستخدمين نفسها بس للادمن
- document.getElementById('adminPanelCard').classList.toggle('hidden',!(hasPerm('manageUsers')||hasPerm('addProduct')||hasPerm('addDist')));
- // أزرار الصلاحيات الجديدة
+ // === قسم الأدمن بس للادمن، حتى لو store عنده إضافة منتج ===
+ document.getElementById('adminPanelCard').classList.toggle('hidden',!isAdmin());
  var cs=document.getElementById('clearSalesBtn'); if(cs) cs.classList.toggle('hidden',!hasPerm('clearSales'));
  var rp=document.getElementById('resetProductsBtn'); if(rp) rp.classList.toggle('hidden',!hasPerm('resetProducts'));
- // تبويبات الادمن - إدارة المستخدمين والباسورد بس للادمن
- var tu=document.getElementById('tabUsers'); if(tu) tu.classList.toggle('hidden',!isAdmin());
- var tp=document.getElementById('tabPass'); if(tp) tp.classList.toggle('hidden',!isAdmin());
 }
 function login(){ let u=document.getElementById('loginUser').value.trim();let p=document.getElementById('loginPass').value.trim(); let found=users.find(x=>x.u===u&&x.p===p); if(!found){document.getElementById('loginError').innerText='اسم المستخدم أو كلمة المرور غير صحيحة';return;} currentUser=found;localStorage.setItem('petroyam_session',JSON.stringify(found)); document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.remove('hidden'); document.getElementById('welcomeName').innerText='مرحباً '+found.name;applyPerms();render(); }
 function logout(){localStorage.removeItem('petroyam_session');location.reload();}
@@ -324,6 +322,7 @@ function cancelEdit(){ editingUserIndex=-1; document.getElementById('newU').valu
 function makeTrash(kind,obj,label){let tmp={};tmp['ty'+'pe']=kind;tmp['da'+'ta']=obj;tmp['da'+'te']=new Date().toLocaleString('ar-IQ');tmp['t'+'xt']=label;trash.unshift(tmp);}
 function delUser(i){if(!isAdmin()){alert('بس الادمن يقدر يحذف مستخدمين');return;}if(users[i].u==='admin'){alert('ما يصير تحذف المدير الرئيسي');return;}if(confirm('تحذف اليوزر '+users[i].u+' ؟ راح يروح للسلة')){makeTrash('مستخدم',users[i],'يوزر: '+users[i].u+' - '+users[i].name);users.splice(i,1);saveAll();render();}}
 function addProduct(){
+ if(!isAdmin()){alert('إضافة المنتج بس للادمن هسه');return;}
  let n=document.getElementById('pName').value.trim();let pr=Number(document.getElementById('pPrice').value);let q=Number(document.getElementById('pQty').value);let disc=Number(document.getElementById('pDiscount').value||0);let note=document.getElementById('pNote').value;
  if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}
  if(editingProductIndex>=0){ products[editingProductIndex]={name:n,price:pr,qty:q,discount:disc,note:note}; saveAll();render();cancelProductEdit();alert('تم تعديل المنتج: '+n); return; }
@@ -332,14 +331,14 @@ function addProduct(){
  alert('تمت إضافة المنتج');
 }
 function editProduct(i){
- if(!canEditProduct()){alert('ما عندك صلاحية تعديل المنتج');return;}
+ if(!isAdmin()){alert('تعديل المنتج بس للادمن');return;}
  editingProductIndex=i; let p=products[i]; showAdminSection('addProductCard');
  document.getElementById('pName').value=p.name; document.getElementById('pPrice').value=p.price; document.getElementById('pQty').value=p.qty; document.getElementById('pDiscount').value=p.discount||0; document.getElementById('pNote').value=p.note||'';
  document.getElementById('productFormTitle').innerText='تعديل المنتج: '+p.name; document.getElementById('editingProductNote').innerText='انت هسه تعدل '+p.name; document.getElementById('saveProductBtn').innerText='💾 حفظ تعديل المنتج'; document.getElementById('cancelProductEditBtn').classList.remove('hidden');
  document.getElementById('addProductCard').scrollIntoView({behavior:'smooth'});
 }
 function cancelProductEdit(){ editingProductIndex=-1; document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pQty').value='';document.getElementById('pDiscount').value='0';document.getElementById('pNote').value=''; document.getElementById('productFormTitle').innerText='إضافة منتج جديد'; document.getElementById('editingProductNote').innerText=''; document.getElementById('saveProductBtn').innerText='إضافة المنتج'; document.getElementById('cancelProductEditBtn').classList.add('hidden'); }
-function addDist(){let n=document.getElementById('dName').value.trim();let ph=document.getElementById('dPhone').value;let ar=document.getElementById('dArea').value;let note=document.getElementById('dNote').value;if(!n){alert('اكتب اسم الموزع');return;}dists.push({name:n,phone:ph,area:ar,note:note});saveAll();render();document.getElementById('dName').value='';document.getElementById('dPhone').value='';document.getElementById('dArea').value='';document.getElementById('dNote').value='';alert('تمت إضافة الموزع');}
+function addDist(){if(!isAdmin()){alert('إضافة الموزع بس للادمن');return;}let n=document.getElementById('dName').value.trim();let ph=document.getElementById('dPhone').value;let ar=document.getElementById('dArea').value;let note=document.getElementById('dNote').value;if(!n){alert('اكتب اسم الموزع');return;}dists.push({name:n,phone:ph,area:ar,note:note});saveAll();render();document.getElementById('dName').value='';document.getElementById('dPhone').value='';document.getElementById('dArea').value='';document.getElementById('dNote').value='';alert('تمت إضافة الموزع');}
 function makeSale(){
  if(!hasPerm('sale')){alert('ما عندك صلاحية بيع');return;}
  let pi=document.getElementById('saleProduct').value;let di=document.getElementById('saleDist').value;let q=Number(document.getElementById('saleQty').value);
@@ -356,7 +355,7 @@ function delProduct(i){if(!canDelete()){alert('ما عندك صلاحية حذف
 function delDist(i){if(!canDelete()){alert('ما عندك صلاحية حذف');return;}if(confirm('حذف الموزع؟ راح يروح للسلة')){makeTrash('موزع',dists[i],dists[i].name+' - '+(dists[i].phone||''));dists.splice(i,1);saveAll();render();}}
 function restoreTrash(i){let t=trash[i];if(t['ty'+'pe']==='منتج')products.push(t['da'+'ta']);if(t['ty'+'pe']==='موزع')dists.push(t['da'+'ta']);if(t['ty'+'pe']==='مستخدم')users.push(t['da'+'ta']);trash.splice(i,1);saveAll();render();alert('تم الاسترجاع بنجاح');}
 function delTrashFinal(i){if(confirm('حذف نهائي؟')){trash.splice(i,1);saveAll();render();}}
-function emptyTrash(){if(confirm('تمسح السلة كلها نهائياً؟')){trash=[];saveAll();render();}}
+function emptyTrash(){if(!isAdmin()){alert('بس الادمن');return;}if(confirm('تمسح السلة كلها نهائياً؟')){trash=[];saveAll();render();}}
 function showInvoice(i){
  let s=sales[i]; if(!s) return;
  let invNo='INV-'+String(s.ts||Date.now()).slice(-6);
@@ -426,7 +425,7 @@ function render(){
  document.getElementById('statSales').innerText=sales.reduce((a,b)=>a+b.total,0);
  document.getElementById('usersTable').innerHTML=users.map((u,i)=>{let perms=[];if(u.perms&&u.perms.addProduct)perms.push('منتج');if(u.perms&&u.perms.sale)perms.push('بيع');if(u.perms&&u.perms.delete)perms.push('حذف');if(u.perms&&u.perms.viewReports)perms.push('تقارير');if(u.perms&&u.perms.clearSales)perms.push('تصفير');if(u.perms&&u.perms.resetProducts)perms.push('استعادة منتجات');if(u.perms&&u.perms.manageUsers)perms.push('إدارة');return `<tr><td data-label="اليوزر"><b>${u.u}</b></td><td data-label="الاسم">${u.name}</td><td data-label="الدور"><span class="badge">${u.role}</span></td><td data-label="الصلاحيات">${perms.join(' ، ')||'بدون صلاحيات'}</td><td data-label="تعديل"><button onclick="editUser(${i})" class="small-btn" style="background:#0284C7">✏️ تعديل</button></td><td data-label="حذف"><button onclick="delUser(${i})" class="small-btn" style="background:#DC2626">حذف</button></td></tr>`;}).join('');
  document.getElementById('passUser').innerHTML=users.map(u=>`<option value="${u.u}">${u.name} - ${u.u}</option>`).join('');
- let showEdit=canEditProduct();
+ let showEdit=isAdmin();
  let showDel=canDelete();
  document.getElementById('productHead').innerHTML=`<th>المنتج</th><th>السعر الأصلي</th><th>الخصم</th><th>السعر بعد الخصم</th><th>الكمية</th><th>ملاحظات</th>${showEdit?'<th>تعديل</th>':''}${showDel?'<th>حذف</th>':''}`;
  document.getElementById('productTable').innerHTML=products.map((p,i)=>{let finalP=getFinalPrice(p);let discTxt=(p.discount&&p.discount>0)?`<span class="badge-green">-${p.discount}%</span>`:'-';return `<tr><td data-label="المنتج">${p.name}</td><td data-label="السعر الأصلي">${p.price}</td><td data-label="الخصم">${discTxt}</td><td data-label="السعر بعد الخصم"><b style="color:#D4AF37">${finalP}</b></td><td data-label="الكمية">${p.qty}</td><td data-label="ملاحظات">${p.note||''}</td>${showEdit?`<td data-label="تعديل"><button onclick="editProduct(${i})" class="small-btn" style="background:#0284C7">✏️ تعديل</button></td>`:''}${showDel?`<td data-label="حذف"><button onclick="delProduct(${i})" class="small-btn" style="background:#DC2626">حذف</button></td>`:''}</tr>`;}).join('')||`<tr><td>لا توجد منتجات بعد</td></tr>`;
@@ -438,7 +437,6 @@ function render(){
  document.getElementById('salesTable').innerHTML=sales.map((s,i)=>`<tr><td data-label="التاريخ">${s['da'+'te']}</td><td data-label="المنتج">${s.product}</td><td data-label="الموزع">${s.dist}</td><td data-label="الكمية">${s.qty}</td><td data-label="المبلغ">${s.total}</td><td data-label="فاتورة"><button onclick="showInvoice(${i})" class="small-btn" style="background:#16A34A">🖨️ فاتورة</button></td></tr>`).join('')||'<tr><td>لا توجد مبيعات بعد</td></tr>';
  document.getElementById('trashTable').innerHTML=trash.map((t,i)=>`<tr><td data-label="النوع">${t['ty'+'pe']}</td><td data-label="التفاصيل">${t['t'+'xt']||''}</td><td data-label="تاريخ الحذف">${t['da'+'te']}</td><td data-label="استرجاع"><button onclick="restoreTrash(${i})" class="small-btn" style="background:#16A34A">استرجاع</button></td><td data-label="حذف نهائي"><button onclick="delTrashFinal(${i})" class="small-btn" style="background:#DC2626">حذف نهائي</button></td></tr>`).join('')||'<tr><td>السلة فارغة</td></tr>';
  updateTotal();
- // بعد الرندر، نطبق الصلاحيات على الأزرار الجديدة
  applyPerms();
 }
 function updateTotal(){let pi=document.getElementById('saleProduct').value;let q=Number(document.getElementById('saleQty').value||0);if(pi!==''&&products[pi])document.getElementById('saleTotal').value=q*getFinalPrice(products[pi]);}
@@ -453,7 +451,7 @@ import {initializeApp} from "firebase/app";import {getFirestore,doc,setDoc,getDo
 const firebaseConfig={apiKey:"AIzaSyBnH7vTF2CWsEDmfaA0VxjpBFgsE1WP-W8",authDomain:"petroyam-b0e46.firebaseapp.com",projectId:"petroyam-b0e46",storageBucket:"petroyam-b0e46.firebasestorage.app",messagingSenderId:"190541817532",appId:"1:190541817532:web:9c750c16f7e8f1fd01d2b9"};
 const app=initializeApp(firebaseConfig);const db=getFirestore(app);const cloudRef=doc(db,"petroyam","main");let isSaving=false;
 window.saveToCloud=async function(){if(isSaving)return;isSaving=true;try{await setDoc(cloudRef,{users:window.users,products:window.products,dists:window.dists,sales:window.sales,trash:window.trash,updatedAt:new Date().toISOString()});const el=document.getElementById('cloudStatus');if(el)el.innerText='✅ متصل بالسحابة - محفوظ';}catch(e){console.log(e);}isSaving=false;};
-function applyCloudData(d){if(!d)return;if(d.users)window.users=d.users;if(d.products)window.products=d.products;if(d.dists)window.dists=d.dists;if(d.sales)window.sales=d.sales;if(d.trash)window.trash=d.trash;localStorage.setItem('petroyam_users',JSON.stringify(window.users));localStorage.setItem('petroyam_products',JSON.stringify(window.products));localStorage.setItem('petroyam_dists',JSON.stringify(window.dists));localStorage.setItem('petroyam_sales',JSON.stringify(window.sales));localStorage.setItem('petroyam_trash',JSON.stringify(window.trash));if(window.currentUser)window.render();}
+function applyCloudData(d){if(!d)return;if(d.users)window.users=d.users;if(d.products)window.products=d.products;if(d.dists)window.dists=d.dists;if(d.sales)window.sales=d.sales;if(d.trash)window.trash=d.trash;localStorage.setItem('petroyam_users',JSON.stringify(window.users));localStorage.setItem('petroyam_products',JSON.stringify(window.products));localStorage.setItem('petroyam_dists',JSON.stringify(window.dists));localStorage.setItem('petroyam_sales',JSON.stringify(window.sales));localStorage.setItem('petroyam_trash',JSON.stringify(window.trash));if(window.currentUser){ let f=window.users.find(x=>x.u===window.currentUser.u); if(f) window.currentUser=f; window.render(); }}
 try{const snap=await getDoc(cloudRef);if(snap.exists()){applyCloudData(snap.data());const el=document.getElementById('cloudStatus');if(el)el.innerText='✅ متصل بالسحابة - تم تحميل البيانات';}else{await window.saveToCloud();}}catch(e){const el=document.getElementById('cloudStatus');if(el)el.innerText='⚠️ شغال من الجهاز فقط';}
 onSnapshot(cloudRef,(snap)=>{if(!snap.exists())return;applyCloudData(snap.data());});
 </script>

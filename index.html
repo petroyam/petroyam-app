@@ -132,8 +132,9 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
     <div id="reportResult" style="margin-top:15px"></div>
   </div>
 
-  <div class="card"><h3 class="section-title">📦 المنتجات والمخزون</h3>
-    <p class="desc">المنتجات موجودة جاهزة، اضغط ✏️ تعديل لتغيير السعر والكمية فقط</p>
+  <!-- المنتجات والمخزون - صارت صلاحية ادمن -->
+  <div id="productsCard" class="card"><h3 class="section-title">📦 المنتجات والمخزون</h3>
+    <p class="desc">هذا القسم بس للي عنده صلاحية المنتجات والمخزون من الادمن</p>
     <div class="table-wrap"><table><thead><tr id="productHead"></tr></thead><tbody id="productTable"></tbody></table></div>
     <button id="resetProductsBtn" class="btn btn-gray" onclick="resetDefaultProducts()" style="font-size:13px;margin-top:12px">↩️ استعادة قائمة المنتجات الافتراضية</button>
   </div>
@@ -149,7 +150,7 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
 
   <div id="adminPanelCard" class="card hidden">
     <h3 class="section-title">👑 صلاحيات الأدمن - الادمن فقط</h3>
-    <p class="desc">هذا القسم لا يظهر أبداً لأمين المخزن أو الموظف، حتى لو دوره مدير</p>
+    <p class="desc">هذا القسم لا يظهر أبداً لأمين المخزن أو الموظف</p>
     <div class="admin-tabs">
       <button id="tabAddProduct" onclick="showAdminSection('addProductCard')">➕ إضافة / تعديل منتج</button>
       <button id="tabAddDist" onclick="showAdminSection('addDistCard')">👤 إضافة موزع</button>
@@ -197,6 +198,7 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
         <label><input type="checkbox" id="permSale" checked> بيع</label>
         <label><input type="checkbox" id="permDelete"> حذف</label>
         <label><input type="checkbox" id="permViewSales" checked> مشاهدة المبيعات</label>
+        <label><input type="checkbox" id="permViewProducts" checked> 📦 المنتجات والمخزون</label>
         <label><input type="checkbox" id="permViewReports"> 📊 التقارير والطباعة</label>
         <label><input type="checkbox" id="permClearSales"> 🧹 تصفير إجمالي المبيعات</label>
         <label><input type="checkbox" id="permResetProducts"> ↩️ استعادة قائمة المنتجات</label>
@@ -242,8 +244,8 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
 
 <script>
 var defaultUsers=[
- {u:'admin',p:'Mah@MM@8166@540',role:'مدير',name:'محمود - المدير',perms:{addProduct:1,addDist:1,sale:1,delete:1,viewSales:1,viewReports:1,clearSales:1,resetProducts:1,manageUsers:1}},
- {u:'store',p:'Pm@368@357@?!',role:'أمين مخزن',name:'أمين المخزن',perms:{addProduct:1,addDist:1,sale:1,delete:0,viewSales:1,viewReports:0,clearSales:0,resetProducts:0,manageUsers:0}}
+ {u:'admin',p:'Mah@MM@8166@540',role:'مدير',name:'محمود - المدير',perms:{addProduct:1,addDist:1,sale:1,delete:1,viewSales:1,viewProducts:1,viewReports:1,clearSales:1,resetProducts:1,manageUsers:1}},
+ {u:'store',p:'Pm@368@357@?!',role:'أمين مخزن',name:'أمين المخزن',perms:{addProduct:0,addDist:0,sale:1,delete:0,viewSales:1,viewProducts:0,viewReports:0,clearSales:0,resetProducts:0,manageUsers:0}}
 ];
 var defaultProducts=[
  {name:'PRIME 5W-30 - API SP - 5L',price:0,qty:0,discount:0,note:'بنزين - 5 لتر'},
@@ -261,12 +263,11 @@ var defaultProducts=[
  {name:'MONO DUTY HD SAE-50 - API CH-4 - 25L',price:0,qty:0,discount:0,note:'ديزل - 25 لتر - SOON'}
 ];
 var users=JSON.parse(localStorage.getItem('petroyam_users'))||JSON.parse(JSON.stringify(defaultUsers));
-// === إصلاح مهم: نرجع store لدوره الأصلي، ونمنع دور مدير من فتح كل الصلاحيات ===
 var _s=users.find(x=>x.u==='store');
-if(_s){ _s.p='Pm@368@357@?!'; _s.role='أمين مخزن'; _s.perms={addProduct:1,addDist:1,sale:1,delete:0,viewSales:1,viewReports:0,clearSales:0,resetProducts:0,manageUsers:0}; }
-var _a=users.find(x=>x.u==='admin'); if(_a){_a.p='Mah@MM@8166@540'; _a.perms={addProduct:1,addDist:1,sale:1,delete:1,viewSales:1,viewReports:1,clearSales:1,resetProducts:1,manageUsers:1};}
+if(_s){ _s.p='Pm@368@357@?!'; _s.role='أمين مخزن'; _s.perms={addProduct:0,addDist:0,sale:1,delete:0,viewSales:1,viewProducts:0,viewReports:0,clearSales:0,resetProducts:0,manageUsers:0}; }
+var _a=users.find(x=>x.u==='admin'); if(_a){_a.p='Mah@MM@8166@540'; _a.perms={addProduct:1,addDist:1,sale:1,delete:1,viewSales:1,viewProducts:1,viewReports:1,clearSales:1,resetProducts:1,manageUsers:1};}
 users=users.filter(x=>x.u!=='amin');
-users.forEach(u=>{ if(!u.perms) u.perms={}; if(u.u!=='admin'){ if(u.perms.viewReports===undefined) u.perms.viewReports=0; if(u.perms.clearSales===undefined) u.perms.clearSales=0; if(u.perms.resetProducts===undefined) u.perms.resetProducts=0; }});
+users.forEach(u=>{ if(!u.perms) u.perms={}; if(u.u!=='admin' && u.u!=='store'){ if(u.perms.viewProducts===undefined) u.perms.viewProducts=0; if(u.perms.viewReports===undefined) u.perms.viewReports=0; if(u.perms.clearSales===undefined) u.perms.clearSales=0; if(u.perms.resetProducts===undefined) u.perms.resetProducts=0; }});
 localStorage.setItem('petroyam_users',JSON.stringify(users));
 var _savedProducts=JSON.parse(localStorage.getItem('petroyam_products'));
 var products=(_savedProducts && _savedProducts.length>0) ? _savedProducts : JSON.parse(JSON.stringify(defaultProducts));
@@ -279,13 +280,11 @@ var editingUserIndex=-1;
 var editingProductIndex=-1;
 
 function isAdmin(){ return currentUser && currentUser.u==='admin'; }
-// === الإصلاح الأساسي: بس admin عنده كل الصلاحيات، الدور ما له أي تأثير ===
 function hasPerm(k){ if(!currentUser) return false; if(currentUser.u==='admin') return true; return !!(currentUser.perms && currentUser.perms[k]); }
 
 function resetDefaultProducts(){ if(!hasPerm('resetProducts')){alert('ما عندك صلاحية استعادة المنتجات - بس الادمن ينطيها');return;} if(!confirm('ترجع قائمة المنتجات الافتراضية؟')) return; products=JSON.parse(JSON.stringify(defaultProducts)); saveAll(); render(); alert('تمت استعادة المنتجات الـ 13'); }
 function clearSales(){ if(!hasPerm('clearSales')){alert('ما عندك صلاحية تصفير المبيعات - بس الادمن ينطيها');return;} if(!confirm('متأكد تريد تصفير إجمالي المبيعات؟')) return; sales=[]; saveAll(); render(); alert('تم التصفير - إجمالي المبيعات هسه 0'); }
 function getFinalPrice(p){ let d=Number(p.discount||0); if(d<0)d=0; if(d>100)d=100; return p.price * (1 - d/100); }
-function canEditProduct(){ return hasPerm('addProduct'); }
 function canDelete(){ return hasPerm('delete'); }
 function showAdminSection(id){
  if(!isAdmin()){ alert('هذا القسم بس للادمن'); return; }
@@ -304,25 +303,25 @@ function applyPerms(){
  document.getElementById('saleCard').classList.toggle('hidden',!hasPerm('sale'));
  document.getElementById('salesCard').classList.toggle('hidden',!hasPerm('viewSales'));
  document.getElementById('reportCard').classList.toggle('hidden',!hasPerm('viewReports'));
- // === قسم الأدمن بس للادمن، حتى لو store عنده إضافة منتج ===
+ document.getElementById('productsCard').classList.toggle('hidden',!hasPerm('viewProducts'));
  document.getElementById('adminPanelCard').classList.toggle('hidden',!isAdmin());
  var cs=document.getElementById('clearSalesBtn'); if(cs) cs.classList.toggle('hidden',!hasPerm('clearSales'));
  var rp=document.getElementById('resetProductsBtn'); if(rp) rp.classList.toggle('hidden',!hasPerm('resetProducts'));
 }
 function login(){ let u=document.getElementById('loginUser').value.trim();let p=document.getElementById('loginPass').value.trim(); let found=users.find(x=>x.u===u&&x.p===p); if(!found){document.getElementById('loginError').innerText='اسم المستخدم أو كلمة المرور غير صحيحة';return;} currentUser=found;localStorage.setItem('petroyam_session',JSON.stringify(found)); document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.remove('hidden'); document.getElementById('welcomeName').innerText='مرحباً '+found.name;applyPerms();render(); }
 function logout(){localStorage.removeItem('petroyam_session');location.reload();}
-function getFormPerms(){return {addProduct:document.getElementById('permAddProduct').checked?1:0,addDist:document.getElementById('permAddDist').checked?1:0,sale:document.getElementById('permSale').checked?1:0,delete:document.getElementById('permDelete').checked?1:0,viewSales:document.getElementById('permViewSales').checked?1:0,viewReports:document.getElementById('permViewReports').checked?1:0,clearSales:document.getElementById('permClearSales').checked?1:0,resetProducts:document.getElementById('permResetProducts').checked?1:0,manageUsers:document.getElementById('permManageUsers').checked?1:0};}
+function getFormPerms(){return {addProduct:document.getElementById('permAddProduct').checked?1:0,addDist:document.getElementById('permAddDist').checked?1:0,sale:document.getElementById('permSale').checked?1:0,delete:document.getElementById('permDelete').checked?1:0,viewSales:document.getElementById('permViewSales').checked?1:0,viewProducts:document.getElementById('permViewProducts').checked?1:0,viewReports:document.getElementById('permViewReports').checked?1:0,clearSales:document.getElementById('permClearSales').checked?1:0,resetProducts:document.getElementById('permResetProducts').checked?1:0,manageUsers:document.getElementById('permManageUsers').checked?1:0};}
 function addUser(){
  if(!isAdmin()){alert('بس الادمن يقدر يضيف مستخدمين وصلاحيات');return;}
  let u=document.getElementById('newU').value.trim();let n=document.getElementById('newName').value.trim();let p=document.getElementById('newP').value.trim();let r=document.getElementById('newRole').value; if(!u||!n){alert('اكتب اليوزر والاسم');return;} if(editingUserIndex>=0){ if(!p) p=users[editingUserIndex].p; users[editingUserIndex]={u:u,p:p,role:r,name:n,perms:getFormPerms()}; saveAll();render();cancelEdit();alert('تم تعديل صلاحيات: '+u); return; } if(!p){alert('اكتب الباسورد');return;} if(users.find(x=>x.u===u)){alert('هذا اليوزر موجود');return;} users.push({u:u,p:p,role:r,name:n,perms:getFormPerms()});saveAll();render(); document.getElementById('newU').value='';document.getElementById('newName').value='';document.getElementById('newP').value=''; alert('تمت إضافة المستخدم: '+u); }
 function editUser(i){
  if(!isAdmin()){alert('بس الادمن يقدر يعدل صلاحيات');return;}
- editingUserIndex=i; let u=users[i]; document.getElementById('newU').value=u.u; document.getElementById('newName').value=u.name; document.getElementById('newP').value=''; document.getElementById('newRole').value=u.role; document.getElementById('permAddProduct').checked=!!(u.perms&&u.perms.addProduct); document.getElementById('permAddDist').checked=!!(u.perms&&u.perms.addDist); document.getElementById('permSale').checked=!!(u.perms&&u.perms.sale); document.getElementById('permDelete').checked=!!(u.perms&&u.perms.delete); document.getElementById('permViewSales').checked=!!(u.perms&&u.perms.viewSales); document.getElementById('permViewReports').checked=!!(u.perms&&u.perms.viewReports); document.getElementById('permClearSales').checked=!!(u.perms&&u.perms.clearSales); document.getElementById('permResetProducts').checked=!!(u.perms&&u.perms.resetProducts); document.getElementById('permManageUsers').checked=!!(u.perms&&u.perms.manageUsers); document.getElementById('userFormTitle').innerText='تعديل المستخدم: '+u.u; document.getElementById('editingNote').innerText='انت هسه تعدل صلاحيات '+u.u; document.getElementById('saveUserBtn').innerText='💾 حفظ التعديل'; document.getElementById('cancelEditBtn').classList.remove('hidden'); document.getElementById('usersCard').scrollIntoView({behavior:'smooth'}); }
+ editingUserIndex=i; let u=users[i]; document.getElementById('newU').value=u.u; document.getElementById('newName').value=u.name; document.getElementById('newP').value=''; document.getElementById('newRole').value=u.role; document.getElementById('permAddProduct').checked=!!(u.perms&&u.perms.addProduct); document.getElementById('permAddDist').checked=!!(u.perms&&u.perms.addDist); document.getElementById('permSale').checked=!!(u.perms&&u.perms.sale); document.getElementById('permDelete').checked=!!(u.perms&&u.perms.delete); document.getElementById('permViewSales').checked=!!(u.perms&&u.perms.viewSales); document.getElementById('permViewProducts').checked=!!(u.perms&&u.perms.viewProducts); document.getElementById('permViewReports').checked=!!(u.perms&&u.perms.viewReports); document.getElementById('permClearSales').checked=!!(u.perms&&u.perms.clearSales); document.getElementById('permResetProducts').checked=!!(u.perms&&u.perms.resetProducts); document.getElementById('permManageUsers').checked=!!(u.perms&&u.perms.manageUsers); document.getElementById('userFormTitle').innerText='تعديل المستخدم: '+u.u; document.getElementById('editingNote').innerText='انت هسه تعدل صلاحيات '+u.u; document.getElementById('saveUserBtn').innerText='💾 حفظ التعديل'; document.getElementById('cancelEditBtn').classList.remove('hidden'); document.getElementById('usersCard').scrollIntoView({behavior:'smooth'}); }
 function cancelEdit(){ editingUserIndex=-1; document.getElementById('newU').value='';document.getElementById('newName').value='';document.getElementById('newP').value=''; document.getElementById('userFormTitle').innerText='إدارة المستخدمين والصلاحيات - الادمن فقط'; document.getElementById('editingNote').innerText=''; document.getElementById('saveUserBtn').innerText='➕ إضافة مستخدم جديد'; document.getElementById('cancelEditBtn').classList.add('hidden'); }
 function makeTrash(kind,obj,label){let tmp={};tmp['ty'+'pe']=kind;tmp['da'+'ta']=obj;tmp['da'+'te']=new Date().toLocaleString('ar-IQ');tmp['t'+'xt']=label;trash.unshift(tmp);}
 function delUser(i){if(!isAdmin()){alert('بس الادمن يقدر يحذف مستخدمين');return;}if(users[i].u==='admin'){alert('ما يصير تحذف المدير الرئيسي');return;}if(confirm('تحذف اليوزر '+users[i].u+' ؟ راح يروح للسلة')){makeTrash('مستخدم',users[i],'يوزر: '+users[i].u+' - '+users[i].name);users.splice(i,1);saveAll();render();}}
 function addProduct(){
- if(!isAdmin()){alert('إضافة المنتج بس للادمن هسه');return;}
+ if(!isAdmin()){alert('إضافة المنتج بس للادمن');return;}
  let n=document.getElementById('pName').value.trim();let pr=Number(document.getElementById('pPrice').value);let q=Number(document.getElementById('pQty').value);let disc=Number(document.getElementById('pDiscount').value||0);let note=document.getElementById('pNote').value;
  if(!n||!pr){alert('اكتب اسم المنتج والسعر');return;}
  if(editingProductIndex>=0){ products[editingProductIndex]={name:n,price:pr,qty:q,discount:disc,note:note}; saveAll();render();cancelProductEdit();alert('تم تعديل المنتج: '+n); return; }
@@ -423,7 +422,7 @@ function render(){
  document.getElementById('statDist').innerText=dists.length;
  document.getElementById('statStock').innerText=products.reduce((a,b)=>a+b.qty,0);
  document.getElementById('statSales').innerText=sales.reduce((a,b)=>a+b.total,0);
- document.getElementById('usersTable').innerHTML=users.map((u,i)=>{let perms=[];if(u.perms&&u.perms.addProduct)perms.push('منتج');if(u.perms&&u.perms.sale)perms.push('بيع');if(u.perms&&u.perms.delete)perms.push('حذف');if(u.perms&&u.perms.viewReports)perms.push('تقارير');if(u.perms&&u.perms.clearSales)perms.push('تصفير');if(u.perms&&u.perms.resetProducts)perms.push('استعادة منتجات');if(u.perms&&u.perms.manageUsers)perms.push('إدارة');return `<tr><td data-label="اليوزر"><b>${u.u}</b></td><td data-label="الاسم">${u.name}</td><td data-label="الدور"><span class="badge">${u.role}</span></td><td data-label="الصلاحيات">${perms.join(' ، ')||'بدون صلاحيات'}</td><td data-label="تعديل"><button onclick="editUser(${i})" class="small-btn" style="background:#0284C7">✏️ تعديل</button></td><td data-label="حذف"><button onclick="delUser(${i})" class="small-btn" style="background:#DC2626">حذف</button></td></tr>`;}).join('');
+ document.getElementById('usersTable').innerHTML=users.map((u,i)=>{let perms=[];if(u.perms&&u.perms.addProduct)perms.push('منتج');if(u.perms&&u.perms.sale)perms.push('بيع');if(u.perms&&u.perms.delete)perms.push('حذف');if(u.perms&&u.perms.viewProducts)perms.push('مخزون');if(u.perms&&u.perms.viewReports)perms.push('تقارير');if(u.perms&&u.perms.clearSales)perms.push('تصفير');if(u.perms&&u.perms.resetProducts)perms.push('استعادة منتجات');if(u.perms&&u.perms.manageUsers)perms.push('إدارة');return `<tr><td data-label="اليوزر"><b>${u.u}</b></td><td data-label="الاسم">${u.name}</td><td data-label="الدور"><span class="badge">${u.role}</span></td><td data-label="الصلاحيات">${perms.join(' ، ')||'بدون صلاحيات'}</td><td data-label="تعديل"><button onclick="editUser(${i})" class="small-btn" style="background:#0284C7">✏️ تعديل</button></td><td data-label="حذف"><button onclick="delUser(${i})" class="small-btn" style="background:#DC2626">حذف</button></td></tr>`;}).join('');
  document.getElementById('passUser').innerHTML=users.map(u=>`<option value="${u.u}">${u.name} - ${u.u}</option>`).join('');
  let showEdit=isAdmin();
  let showDel=canDelete();

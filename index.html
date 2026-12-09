@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PETROYAM | نظام إدارة المخزن والمبيعات</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script type="importmap">
 {"imports":{"firebase/app":"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js","firebase/firestore":"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"}}
 </script>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
-:root{--gold:#D4AF37;--blue:#0284C7;--green:#16A34A;--orange:#EA580C;--red:#DC2626;--gray:#475569}
+:root{--gold:#D4AF37;--blue:#0284C7;--green:#16A34A;--orange:#EA580C;--red:#DC2626;--gray:#475569;--navy:#071321}
 body{margin:0;background:#0B1226 url('background.png') no-repeat center center fixed;background-size:cover;color:#fff;min-height:100vh}
 body::before{content:'';position:fixed;inset:0;background:rgba(3,7,18,.72);z-index:0}
 body>*{position:relative;z-index:1}
@@ -53,13 +54,31 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
 .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .invoice-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;display:none;align-items:center;justify-content:center;padding:15px}
 .invoice-modal.open{display:flex}
-.invoice-paper{background:#fff;color:#111;width:min(600px,100%);border-radius:12px;padding:28px;max-height:92vh;overflow:auto}
-.invoice-paper h2{margin:0;color:#0F172A;text-align:center;letter-spacing:2px}
-.invoice-paper .inv-head{text-align:center;border-bottom:2px solid #D4AF37;padding-bottom:12px;margin-bottom:15px}
-.invoice-paper table{color:#111}
-.invoice-paper th{color:#111;border-bottom:2px solid #ddd}
-.invoice-paper td{border-bottom:1px solid #eee;color:#111}
-.invoice-total{font-size:20px;font-weight:900;text-align:left;margin-top:12px}
+.invoice-paper{background:#fff;color:#111;width:min(680px,100%);border-radius:14px;overflow:hidden;max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.inv-top{background:#071321;color:#fff;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #D4AF37}
+.inv-logo-box{display:flex;align-items:center;gap:12px}
+.inv-logo-box img{width:78px;height:52px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+.inv-logo-text{line-height:1.1}
+.inv-logo-text b{font-size:20px;letter-spacing:2px}
+.inv-logo-text span{font-size:11px;color:#D4AF37;letter-spacing:1px}
+.inv-no{text-align:left}
+.inv-no .lbl{font-size:11px;color:#D4AF37;letter-spacing:1px}
+.inv-no .num{font-size:22px;font-weight:900}
+.inv-no .date{font-size:12px;color:#CBD5E1;margin-top:4px}
+.inv-body{padding:24px 28px}
+.inv-info{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.inv-info div{background:#F8F6EF;border:1px solid #EDE3B8;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.8}
+.inv-info b{color:#071321}
+.inv-table{width:100%;border-collapse:collapse;margin-top:6px}
+.inv-table th{background:#071321;color:#D4AF37;padding:11px 10px;text-align:right;font-size:12px}
+.inv-table td{padding:12px 10px;border-bottom:1px solid #eee;font-size:14px;color:#111}
+.inv-table td.num{text-align:center}
+.inv-total-box{display:flex;justify-content:space-between;align-items:center;margin-top:16px;background:#071321;color:#fff;border-radius:10px;padding:14px 18px}
+.inv-total-box span{font-size:14px;color:#D4AF37}
+.inv-total-box b{font-size:22px}
+.inv-sign{display:flex;justify-content:space-between;margin-top:28px;font-size:12px;color:#666}
+.inv-sign div{text-align:center;min-width:140px;border-top:1px dashed #aaa;padding-top:8px}
+.inv-footer{text-align:center;background:#F8F6EF;padding:12px;font-size:11px;color:#888;border-top:1px solid #eee}
 @media(max-width:700px){
   .table-wrap{overflow:visible}
   .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}
@@ -69,6 +88,9 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
   .table-wrap td::before{content:attr(data-label);color:#D4AF37;font-weight:bold;font-size:13px;flex-shrink:0}
   .table-wrap td:last-child{border-top:1px solid rgba(255,255,255,.1);padding-top:10px}
   .table-wrap td:empty{display:none}
+  .inv-info{grid-template-columns:1fr}
+  .inv-top{flex-direction:column;gap:12px;text-align:center}
+  .inv-no{text-align:center}
 }
 </style>
 </head>
@@ -118,7 +140,7 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
 
   <div id="reportCard" class="card">
     <h3 class="section-title">🖨️ التقارير والطباعة</h3>
-    <p class="desc">تقرير مبيعات من تاريخ إلى تاريخ، وتقرير مبيعات الموزعين - بس للي عنده صلاحية من الادمن</p>
+    <p class="desc">تقرير مبيعات من تاريخ إلى تاريخ، وتقرير مبيعات الموزعين</p>
     <div class="grid">
       <div><label>من تاريخ</label><input id="repFrom" type="date"></div>
       <div><label>إلى تاريخ</label><input id="repTo" type="date"></div>
@@ -132,7 +154,6 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
     <div id="reportResult" style="margin-top:15px"></div>
   </div>
 
-  <!-- المنتجات والمخزون - صارت صلاحية ادمن -->
   <div id="productsCard" class="card"><h3 class="section-title">📦 المنتجات والمخزون</h3>
     <p class="desc">هذا القسم بس للي عنده صلاحية المنتجات والمخزون من الادمن</p>
     <div class="table-wrap"><table><thead><tr id="productHead"></tr></thead><tbody id="productTable"></tbody></table></div>
@@ -144,13 +165,12 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
   </div>
 
   <div id="salesCard" class="card"><h3 class="section-title">📊 آخر المبيعات</h3>
-    <button id="clearSalesBtn" class="btn btn-red" onclick="clearSales()" style="font-size:13px;margin-bottom:10px">🧹 تصفير إجمالي المبيعات - مسح سجل المبيعات</button>
+    <button id="clearSalesBtn" class="btn btn-red" onclick="clearSales()" style="font-size:13px;margin-bottom:10px">🧹 تصفير إجمالي المبيعات</button>
     <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>المنتج</th><th>الموزع</th><th>الكمية</th><th>المبلغ</th><th>فاتورة</th></tr></thead><tbody id="salesTable"></tbody></table></div>
   </div>
 
   <div id="adminPanelCard" class="card hidden">
     <h3 class="section-title">👑 صلاحيات الأدمن - الادمن فقط</h3>
-    <p class="desc">هذا القسم لا يظهر أبداً لأمين المخزن أو الموظف</p>
     <div class="admin-tabs">
       <button id="tabAddProduct" onclick="showAdminSection('addProductCard')">➕ إضافة / تعديل منتج</button>
       <button id="tabAddDist" onclick="showAdminSection('addDistCard')">👤 إضافة موزع</button>
@@ -184,7 +204,6 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
     <div id="usersCard" class="hidden">
       <h3 id="userFormTitle">إدارة المستخدمين والصلاحيات - الادمن فقط</h3>
       <p class="desc" id="editingNote" style="color:#FBBF24"></p>
-      <div style="background:rgba(220,38,38,.15);padding:12px;border-radius:10px;margin-bottom:12px;font-size:13px">⚠️ هاي الصفحة بس للادمن.</div>
       <div class="grid">
         <div><label>اسم المستخدم</label><input id="newU" placeholder="مثال: amin"></div>
         <div><label>الاسم الكامل</label><input id="newName" placeholder="مثال: أمين المخزن"></div>
@@ -225,20 +244,30 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
 </div>
 </div>
 
+<!-- فاتورة احترافية مع PDF وشير -->
 <div id="invoiceModal" class="invoice-modal" onclick="closeInvoice(event)">
   <div class="invoice-paper" onclick="event.stopPropagation()">
     <div id="printArea">
-      <div class="inv-head">
-        <h2>PETROYAM</h2>
-        <div style="font-size:13px;color:#555">فاتورة مبيعات - نظام إدارة المخزن والمبيعات</div>
-        <div style="font-size:13px;color:#555">Proudly Made in UAE</div>
+      <div class="inv-top">
+        <div class="inv-logo-box">
+          <img src="petroyam-logo.jpg" alt="PETROYAM" onerror="this.src='logo.png'; this.onerror=null;">
+          <div class="inv-logo-text"><b>PETROYAM</b><br><span>PREMIUM AUTOMOTIVE LUBRICANTS</span></div>
+        </div>
+        <div class="inv-no">
+          <div class="lbl">فاتورة مبيعات / INVOICE</div>
+          <div class="num" id="invNumber">INV-000000</div>
+          <div class="date" id="invDate"></div>
+        </div>
       </div>
-      <div id="invoiceContent"></div>
+      <div class="inv-body" id="invoiceContent"></div>
+      <div class="inv-footer">شكراً لتعاملكم معنا | PETROYAM - نظام إدارة المخزن والمبيعات | info@petroyam.com</div>
     </div>
-    <div style="display:flex;gap:10px;margin-top:15px">
-      <button class="btn btn-green" onclick="doPrintInvoice()" style="flex:1">🖨️ طباعة</button>
-      <button class="btn btn-gray" onclick="closeInvoice()" style="flex:1">إغلاق</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:14px;background:#f5f5f5">
+      <button class="btn btn-green" onclick="doPrintInvoice()" style="margin:0;font-size:13px">🖨️ طباعة</button>
+      <button class="btn btn-gold" onclick="downloadInvoicePDF()" style="margin:0;font-size:13px">📥 تحميل PDF</button>
+      <button class="btn" onclick="shareInvoicePDF()" style="margin:0;font-size:13px;background:#25D366!important">📤 مشاركة / شير</button>
     </div>
+    <div style="text-align:center;padding:0 14px 14px;background:#f5f5f5"><button class="btn btn-gray" onclick="closeInvoice()" style="margin:0;font-size:13px">إغلاق</button></div>
   </div>
 </div>
 
@@ -278,12 +307,13 @@ var trash=JSON.parse(localStorage.getItem('petroyam_trash'))||[];
 var currentUser=null;
 var editingUserIndex=-1;
 var editingProductIndex=-1;
+var currentInvoiceNo='INV-000000';
+var currentInvoiceDist='';
 
 function isAdmin(){ return currentUser && currentUser.u==='admin'; }
 function hasPerm(k){ if(!currentUser) return false; if(currentUser.u==='admin') return true; return !!(currentUser.perms && currentUser.perms[k]); }
-
-function resetDefaultProducts(){ if(!hasPerm('resetProducts')){alert('ما عندك صلاحية استعادة المنتجات - بس الادمن ينطيها');return;} if(!confirm('ترجع قائمة المنتجات الافتراضية؟')) return; products=JSON.parse(JSON.stringify(defaultProducts)); saveAll(); render(); alert('تمت استعادة المنتجات الـ 13'); }
-function clearSales(){ if(!hasPerm('clearSales')){alert('ما عندك صلاحية تصفير المبيعات - بس الادمن ينطيها');return;} if(!confirm('متأكد تريد تصفير إجمالي المبيعات؟')) return; sales=[]; saveAll(); render(); alert('تم التصفير - إجمالي المبيعات هسه 0'); }
+function resetDefaultProducts(){ if(!hasPerm('resetProducts')){alert('ما عندك صلاحية استعادة المنتجات');return;} if(!confirm('ترجع قائمة المنتجات الافتراضية؟')) return; products=JSON.parse(JSON.stringify(defaultProducts)); saveAll(); render(); alert('تمت استعادة المنتجات الـ 13'); }
+function clearSales(){ if(!hasPerm('clearSales')){alert('ما عندك صلاحية تصفير المبيعات');return;} if(!confirm('متأكد تريد تصفير إجمالي المبيعات؟')) return; sales=[]; saveAll(); render(); alert('تم التصفير'); }
 function getFinalPrice(p){ let d=Number(p.discount||0); if(d<0)d=0; if(d>100)d=100; return p.price * (1 - d/100); }
 function canDelete(){ return hasPerm('delete'); }
 function showAdminSection(id){
@@ -297,7 +327,7 @@ function showAdminSection(id){
  if(id==='changePassCard')document.getElementById('tabPass').classList.add('active');
  if(id==='trashCard')document.getElementById('tabTrash').classList.add('active');
 }
-function resetAccounts(){localStorage.removeItem('petroyam_session');localStorage.setItem('petroyam_users',JSON.stringify(defaultUsers));users=JSON.parse(JSON.stringify(defaultUsers));alert('تمت استعادة الحسابات: admin و store');location.reload();}
+function resetAccounts(){localStorage.removeItem('petroyam_session');localStorage.setItem('petroyam_users',JSON.stringify(defaultUsers));users=JSON.parse(JSON.stringify(defaultUsers));alert('تمت استعادة الحسابات');location.reload();}
 function saveAll(){localStorage.setItem('petroyam_users',JSON.stringify(users));localStorage.setItem('petroyam_products',JSON.stringify(products));localStorage.setItem('petroyam_dists',JSON.stringify(dists));localStorage.setItem('petroyam_sales',JSON.stringify(sales));localStorage.setItem('petroyam_trash',JSON.stringify(trash));if(window.saveToCloud)window.saveToCloud();}
 function applyPerms(){
  document.getElementById('saleCard').classList.toggle('hidden',!hasPerm('sale'));
@@ -312,7 +342,7 @@ function login(){ let u=document.getElementById('loginUser').value.trim();let p=
 function logout(){localStorage.removeItem('petroyam_session');location.reload();}
 function getFormPerms(){return {addProduct:document.getElementById('permAddProduct').checked?1:0,addDist:document.getElementById('permAddDist').checked?1:0,sale:document.getElementById('permSale').checked?1:0,delete:document.getElementById('permDelete').checked?1:0,viewSales:document.getElementById('permViewSales').checked?1:0,viewProducts:document.getElementById('permViewProducts').checked?1:0,viewReports:document.getElementById('permViewReports').checked?1:0,clearSales:document.getElementById('permClearSales').checked?1:0,resetProducts:document.getElementById('permResetProducts').checked?1:0,manageUsers:document.getElementById('permManageUsers').checked?1:0};}
 function addUser(){
- if(!isAdmin()){alert('بس الادمن يقدر يضيف مستخدمين وصلاحيات');return;}
+ if(!isAdmin()){alert('بس الادمن يقدر يضيف مستخدمين');return;}
  let u=document.getElementById('newU').value.trim();let n=document.getElementById('newName').value.trim();let p=document.getElementById('newP').value.trim();let r=document.getElementById('newRole').value; if(!u||!n){alert('اكتب اليوزر والاسم');return;} if(editingUserIndex>=0){ if(!p) p=users[editingUserIndex].p; users[editingUserIndex]={u:u,p:p,role:r,name:n,perms:getFormPerms()}; saveAll();render();cancelEdit();alert('تم تعديل صلاحيات: '+u); return; } if(!p){alert('اكتب الباسورد');return;} if(users.find(x=>x.u===u)){alert('هذا اليوزر موجود');return;} users.push({u:u,p:p,role:r,name:n,perms:getFormPerms()});saveAll();render(); document.getElementById('newU').value='';document.getElementById('newName').value='';document.getElementById('newP').value=''; alert('تمت إضافة المستخدم: '+u); }
 function editUser(i){
  if(!isAdmin()){alert('بس الادمن يقدر يعدل صلاحيات');return;}
@@ -355,26 +385,82 @@ function delDist(i){if(!canDelete()){alert('ما عندك صلاحية حذف');
 function restoreTrash(i){let t=trash[i];if(t['ty'+'pe']==='منتج')products.push(t['da'+'ta']);if(t['ty'+'pe']==='موزع')dists.push(t['da'+'ta']);if(t['ty'+'pe']==='مستخدم')users.push(t['da'+'ta']);trash.splice(i,1);saveAll();render();alert('تم الاسترجاع بنجاح');}
 function delTrashFinal(i){if(confirm('حذف نهائي؟')){trash.splice(i,1);saveAll();render();}}
 function emptyTrash(){if(!isAdmin()){alert('بس الادمن');return;}if(confirm('تمسح السلة كلها نهائياً؟')){trash=[];saveAll();render();}}
+
 function showInvoice(i){
  let s=sales[i]; if(!s) return;
  let invNo='INV-'+String(s.ts||Date.now()).slice(-6);
+ currentInvoiceNo=invNo; currentInvoiceDist=s.dist;
+ document.getElementById('invNumber').textContent=invNo;
+ document.getElementById('invDate').textContent=s['da'+'te'];
+ let unit=s.unitPrice|| (s.total/s.qty);
+ let subtotal=s.qty*unit;
+ let discountAmount=subtotal - s.total;
  document.getElementById('invoiceContent').innerHTML=`
-  <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:12px"><span>رقم الفاتورة: <b>${invNo}</b></span><span>التاريخ: ${s['da'+'te']}</span></div>
-  <div style="font-size:14px;margin-bottom:12px"><b>الموزع:</b> ${s.dist}<br><b>البائع:</b> ${currentUser?currentUser.name:''}</div>
-  <table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:right">المنتج</th><th>الكمية</th><th>سعر الوحدة</th><th>الخصم</th><th>المجموع</th></tr></thead>
-  <tbody><tr><td>${s.product}</td><td style="text-align:center">${s.qty}</td><td style="text-align:center">${s.unitPrice||s.total/s.qty}</td><td style="text-align:center">${s.discount||0}%</td><td style="text-align:center"><b>${s.total}</b></td></tr></tbody></table>
-  <div class="invoice-total">المبلغ الكلي: ${s.total} د.ع</div>
-  <div style="margin-top:18px;text-align:center;font-size:12px;color:#666">شكراً لتعاملكم مع PETROYAM<br>Proudly Made in UAE</div>
+  <div class="inv-info">
+    <div><b>إلى / الموزع:</b><br>${s.dist}<br><span style="color:#666;font-size:12px">العميل</span></div>
+    <div><b>من / البائع:</b><br>${currentUser?currentUser.name:''}<br><span style="color:#666;font-size:12px">PETROYAM - نظام المبيعات</span></div>
+  </div>
+  <table class="inv-table">
+    <thead><tr><th>المنتج</th><th class="num">الكمية</th><th class="num">سعر الوحدة</th><th class="num">الخصم</th><th class="num">المجموع</th></tr></thead>
+    <tbody><tr><td><b>${s.product}</b></td><td class="num">${s.qty}</td><td class="num">${unit.toLocaleString()}</td><td class="num">${s.discount||0}%</td><td class="num"><b>${s.total.toLocaleString()}</b></td></tr></tbody>
+  </table>
+  <div style="display:flex;justify-content:flex-end;margin-top:14px">
+    <div style="width:260px;font-size:13px;line-height:2">
+      <div style="display:flex;justify-content:space-between"><span>المجموع قبل الخصم:</span><b>${subtotal.toLocaleString()} د.ع</b></div>
+      <div style="display:flex;justify-content:space-between;color:#16A34A"><span>الخصم (${s.discount||0}%):</span><b>- ${discountAmount.toLocaleString()} د.ع</b></div>
+    </div>
+  </div>
+  <div class="inv-total-box"><span>المبلغ الكلي المستحق</span><b>${s.total.toLocaleString()} د.ع</b></div>
+  <div class="inv-sign"><div>توقيع البائع<br><br>___________</div><div>توقيع الموزع / المستلم<br><br>___________</div><div>الختم<br><br>___________</div></div>
  `;
  document.getElementById('invoiceModal').classList.add('open');
 }
 function closeInvoice(e){ if(e && e.target && e.target.id!=='invoiceModal' && e.target.closest('.invoice-paper')) return; document.getElementById('invoiceModal').classList.remove('open'); }
 function doPrintInvoice(){
  let area=document.getElementById('printArea');
- let w=window.open('','','width=700,height=800');
- w.document.write('<html dir="rtl"><head><title>فاتورة PETROYAM</title><style>body{font-family:Arial} table{width:100%;border-collapse:collapse} th,td{padding:10px;border-bottom:1px solid #ddd;text-align:right}</style></head><body>'+area.innerHTML+'</body></html>');
- w.document.close(); w.focus(); setTimeout(()=>{w.print(); w.close();},300);
+ let w=window.open('','','width=750,height=900');
+ w.document.write('<html dir="rtl"><head><title>فاتورة PETROYAM</title><style>body{font-family:Arial;margin:0} .inv-top{background:#071321;color:#fff;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #D4AF37} .inv-logo-box{display:flex;align-items:center;gap:12px} .inv-logo-box img{width:78px;height:52px;object-fit:contain;background:#fff;border-radius:8px;padding:4px} .inv-body{padding:24px 28px} .inv-info{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px} .inv-info div{background:#F8F6EF;border:1px solid #EDE3B8;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.8} .inv-table{width:100%;border-collapse:collapse} .inv-table th{background:#071321;color:#D4AF37;padding:11px 10px;text-align:right} .inv-table td{padding:12px 10px;border-bottom:1px solid #eee} .inv-total-box{display:flex;justify-content:space-between;align-items:center;margin-top:16px;background:#071321;color:#fff;border-radius:10px;padding:14px 18px} .inv-sign{display:flex;justify-content:space-between;margin-top:28px;font-size:12px;color:#666} .inv-sign div{text-align:center;min-width:140px;border-top:1px dashed #aaa;padding-top:8px} .inv-footer{text-align:center;background:#F8F6EF;padding:12px;font-size:11px;color:#888}</style></head><body>'+area.innerHTML+'</body></html>');
+ w.document.close(); w.focus(); setTimeout(()=>{w.print(); w.close();},400);
 }
+// ===== PDF + شير =====
+function getInvoiceFileName(){ return 'PETROYAM-'+currentInvoiceNo+'.pdf'; }
+async function makeInvoicePDFBlob(){
+  let el=document.getElementById('printArea');
+  let opt={margin:0, filename:getInvoiceFileName(), image:{type:'jpeg',quality:0.98}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff'}, jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}, pagebreak:{mode:'avoid-all'}};
+  let worker=html2pdf().set(opt).from(el);
+  let blob=await worker.outputPdf('blob');
+  return blob;
+}
+async function downloadInvoicePDF(){
+  try{
+    let el=document.getElementById('printArea');
+    let opt={margin:0, filename:getInvoiceFileName(), image:{type:'jpeg',quality:0.98}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff'}, jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}, pagebreak:{mode:'avoid-all'}};
+    await html2pdf().set(opt).from(el).save();
+  }catch(e){ alert('صار خطأ بتحميل PDF، جرب زر الطباعة واختار Save as PDF'); console.log(e); }
+}
+async function shareInvoicePDF(){
+  try{
+    let blob=await makeInvoicePDFBlob();
+    let file=new File([blob], getInvoiceFileName(), {type:'application/pdf'});
+    // موبايل: شير مباشر
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({title:'فاتورة PETROYAM '+currentInvoiceNo, text:'فاتورة PETROYAM - '+currentInvoiceNo+' - الموزع: '+currentInvoiceDist, files:[file]});
+      return;
+    }
+    // كمبيوتر: شير نصي + تحميل
+    if(navigator.share){
+      await navigator.share({title:'فاتورة PETROYAM '+currentInvoiceNo, text:'فاتورة PETROYAM - '+currentInvoiceNo+' - الموزع: '+currentInvoiceDist});
+      return;
+    }
+    // إذا الجهاز ما يدعم الشير، ننزل PDF ونفتح واتساب
+    let url=URL.createObjectURL(blob);
+    let a=document.createElement('a'); a.href=url; a.download=getInvoiceFileName(); a.click();
+    setTimeout(()=>{ window.open('https://wa.me/?text='+encodeURIComponent('فاتورة PETROYAM - '+currentInvoiceNo+' - الموزع: '+currentInvoiceDist+' - تم تحميل PDF، ارفقه هنا'),'_blank'); },500);
+  }catch(e){
+    if(e.name!=='AbortError'){ alert('الجهاز ما يدعم الشير المباشر، راح ينزل لك PDF، ارسله يدوياً'); downloadInvoicePDF(); }
+  }
+}
+
 function getFilteredSales(){
  let from=document.getElementById('repFrom').value;
  let to=document.getElementById('repTo').value;
@@ -391,7 +477,7 @@ function getFilteredSales(){
  return {filtered, from, to, type, distName};
 }
 function showReport(){
- if(!hasPerm('viewReports')){alert('ما عندك صلاحية التقارير - بس الادمن ينطيها');return;}
+ if(!hasPerm('viewReports')){alert('ما عندك صلاحية التقارير');return;}
  let r=getFilteredSales();
  let total=r.filtered.reduce((a,b)=>a+b.total,0);
  let qty=r.filtered.reduce((a,b)=>a+b.qty,0);
@@ -406,13 +492,13 @@ function showReport(){
  `;
 }
 function printReport(){
- if(!hasPerm('viewReports')){alert('ما عندك صلاحية التقارير - بس الادمن ينطيها');return;}
+ if(!hasPerm('viewReports')){alert('ما عندك صلاحية التقارير');return;}
  let r=getFilteredSales();
  if(r.filtered.length===0 && !confirm('التقرير فارغ، تريد طباعته؟')) return;
  let total=r.filtered.reduce((a,b)=>a+b.total,0);
  let qty=r.filtered.reduce((a,b)=>a+b.qty,0);
  let title = r.type==='dist' ? `تقرير مبيعات الموزع: ${r.distName||'كل الموزعين'}` : 'تقرير المبيعات - PETROYAM';
- let html=`<div style="font-family:Arial" dir="rtl"><h2 style="text-align:center">PETROYAM</h2><h3 style="text-align:center">${title}</h3><p style="text-align:center">من ${r.from||'البداية'} إلى ${r.to||'اليوم'} | عدد العمليات: ${r.filtered.length} | الكمية: ${qty} | المجموع: ${total}</p><table style="width:100%;border-collapse:collapse"><thead><tr><th style="border-bottom:2px solid #000;text-align:right">التاريخ</th><th style="border-bottom:2px solid #000;text-align:right">المنتج</th><th style="border-bottom:2px solid #000;text-align:right">الموزع</th><th style="border-bottom:2px solid #000">الكمية</th><th style="border-bottom:2px solid #000">المبلغ</th></tr></thead><tbody>${r.filtered.map(s=>`<tr><td style="border-bottom:1px solid #ddd;padding:8px">${s['da'+'te']}</td><td style="border-bottom:1px solid #ddd;padding:8px">${s.product}</td><td style="border-bottom:1px solid #ddd;padding:8px">${s.dist}</td><td style="border-bottom:1px solid #ddd;padding:8px;text-align:center">${s.qty}</td><td style="border-bottom:1px solid #ddd;padding:8px;text-align:center">${s.total}</td></tr>`).join('')}</tbody></table><h3>إجمالي المبلغ: ${total}</h3></div>`;
+ let html=`<div style="font-family:Arial" dir="rtl"><div style="background:#071321;color:#fff;padding:18px;text-align:center;border-bottom:4px solid #D4AF37"><h2 style="margin:0;letter-spacing:2px">PETROYAM</h2><div style="color:#D4AF37;font-size:12px">PREMIUM AUTOMOTIVE LUBRICANTS</div></div><h3 style="text-align:center">${title}</h3><p style="text-align:center">من ${r.from||'البداية'} إلى ${r.to||'اليوم'} | عدد العمليات: ${r.filtered.length} | الكمية: ${qty} | المجموع: ${total}</p><table style="width:100%;border-collapse:collapse"><thead><tr><th style="background:#071321;color:#D4AF37;padding:10px;text-align:right">التاريخ</th><th style="background:#071321;color:#D4AF37;padding:10px;text-align:right">المنتج</th><th style="background:#071321;color:#D4AF37;padding:10px;text-align:right">الموزع</th><th style="background:#071321;color:#D4AF37;padding:10px">الكمية</th><th style="background:#071321;color:#D4AF37;padding:10px">المبلغ</th></tr></thead><tbody>${r.filtered.map(s=>`<tr><td style="border-bottom:1px solid #ddd;padding:8px">${s['da'+'te']}</td><td style="border-bottom:1px solid #ddd;padding:8px">${s.product}</td><td style="border-bottom:1px solid #ddd;padding:8px">${s.dist}</td><td style="border-bottom:1px solid #ddd;padding:8px;text-align:center">${s.qty}</td><td style="border-bottom:1px solid #ddd;padding:8px;text-align:center">${s.total}</td></tr>`).join('')}</tbody></table><h3>إجمالي المبلغ: ${total}</h3></div>`;
  let w=window.open('','','width=800,height=900');
  w.document.write('<html dir="rtl"><head><title>'+title+'</title></head><body>'+html+'</body></html>');
  w.document.close(); w.focus(); setTimeout(()=>{w.print(); w.close();},300);

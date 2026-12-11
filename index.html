@@ -52,37 +52,48 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
 .sale-card{border:2px solid var(--gold)!important;background:rgba(20,35,65,.97)!important}
 .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 
-/* ===== فاتورة للزبون - logo.png علامة مائية تشبيرة ===== */
-.invoice-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;display:none;align-items:center;justify-content:center;padding:15px}
+/* ===== فاتورة احترافية A4 - خلفية على كبر الورقة ===== */
+.invoice-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto}
 .invoice-modal.open{display:flex}
-.invoice-paper{background:#fff;color:#111;width:min(680px,100%);border-radius:14px;overflow:hidden;max-height:92vh;overflow:auto;position:relative}
-#printArea{position:relative;overflow:hidden;background:#fff}
-.inv-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:520px;height:auto;opacity:0.13;pointer-events:none;z-index:0}
-.inv-watermark img{width:100%;height:auto;object-fit:contain}
-.inv-top{background:#071321;color:#fff;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #D4AF37;position:relative;z-index:2}
-.inv-logo-box{display:flex;align-items:center;gap:12px}
-.inv-logo-box img{width:110px;height:65px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
-.inv-logo-text{line-height:1.1}
-.inv-logo-text b{font-size:22px;letter-spacing:2px}
-.inv-logo-text span{font-size:11px;color:#D4AF37;letter-spacing:1px}
-.inv-no{text-align:left}
-.inv-no .lbl{font-size:11px;color:#D4AF37;letter-spacing:1px}
-.inv-no .num{font-size:22px;font-weight:900}
-.inv-no .date{font-size:12px;color:#CBD5E1;margin-top:4px}
-.inv-body{padding:24px 28px;position:relative;z-index:2}
-.inv-info{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
-.inv-info div{background:rgba(248,246,239,.9);border:1px solid #EDE3B8;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.8}
-.inv-info b{color:#071321}
-.inv-table{width:100%;border-collapse:collapse;margin-top:6px}
-.inv-table th{background:#071321;color:#D4AF37;padding:11px 10px;text-align:right;font-size:12px}
-.inv-table td{padding:12px 10px;border-bottom:1px solid #eee;font-size:14px;color:#111}
-.inv-table td.num{text-align:center}
-.inv-total-box{display:flex;justify-content:space-between;align-items:center;margin-top:16px;background:#071321;color:#fff;border-radius:10px;padding:14px 18px}
-.inv-total-box span{font-size:14px;color:#D4AF37}
-.inv-total-box b{font-size:22px}
-.inv-sign{display:flex;justify-content:space-between;margin-top:28px;font-size:12px;color:#666}
-.inv-sign div{text-align:center;min-width:140px;border-top:1px dashed #aaa;padding-top:8px}
-.inv-footer{text-align:center;background:#F8F6EF;padding:12px;font-size:11px;color:#888;border-top:1px solid #eee;position:relative;z-index:2}
+.invoice-paper{background:#fff;color:#111;width:min(820px,100%);border-radius:4px;overflow:hidden;max-height:92vh;overflow:auto;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#printArea{position:relative;background:#fff;min-height:1080px;padding:0;display:flex;flex-direction:column}
+/* الخلفية المائية على كبر الورقة كلها */
+.inv-watermark-full{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;opacity:0.055}
+.inv-watermark-full img{width:92%;max-width:720px;height:auto;object-fit:contain}
+.inv-header{padding:38px 48px 26px;display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;border-bottom:3px solid #071321}
+.inv-header-left{display:flex;align-items:center;gap:16px}
+.inv-header-left img{width:150px;height:auto;object-fit:contain}
+.inv-header-right{text-align:left}
+.inv-header-right .inv-title{font-size:36px;font-weight:900;letter-spacing:4px;color:#071321;line-height:1}
+.inv-header-right .inv-title-ar{font-size:13px;color:#D4AF37;font-weight:700;letter-spacing:2px;margin-top:4px}
+.inv-header-right .inv-num{margin-top:14px;font-size:15px}
+.inv-header-right .inv-num b{color:#071321}
+.inv-header-right .inv-num span{color:#888}
+.inv-customer-bar{margin:0 48px;padding:18px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.inv-customer-bar .cust-label{font-size:11px;letter-spacing:2px;color:#999}
+.inv-customer-bar .cust-name{font-size:22px;font-weight:900;color:#071321;margin-top:4px}
+.inv-customer-bar .cust-phone{font-size:13px;color:#666}
+.inv-customer-bar .date-box{text-align:left;font-size:13px;color:#666;line-height:1.8}
+.inv-customer-bar .date-box b{color:#071321}
+.inv-body-new{padding:28px 48px;position:relative;z-index:2;flex:1}
+.inv-table-new{width:100%;border-collapse:collapse}
+.inv-table-new th{background:#071321;color:#fff;padding:14px 12px;text-align:right;font-size:12px;letter-spacing:1px}
+.inv-table-new th:last-child,.inv-table-new td:last-child{text-align:left}
+.inv-table-new td{padding:18px 12px;border-bottom:1px solid #eee;font-size:14px;color:#111}
+.inv-table-new td.num{text-align:center}
+.inv-table-new td:last-child{font-weight:800}
+.inv-totals{margin-top:22px;display:flex;justify-content:flex-end;position:relative;z-index:2}
+.inv-totals-inner{width:320px}
+.inv-totals-row{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;color:#555}
+.inv-totals-row b{color:#111}
+.inv-totals-total{display:flex;justify-content:space-between;align-items:center;background:#071321;color:#fff;padding:16px 18px;border-radius:8px;margin-top:10px}
+.inv-totals-total span{font-size:13px;color:#D4AF37}
+.inv-totals-total b{font-size:24px}
+.inv-amount-words{margin:20px 48px 0;padding:14px 18px;background:#F9F7F0;border:1px dashed #D4AF37;border-radius:8px;font-size:13px;color:#555;position:relative;z-index:2}
+.inv-sign-new{margin:44px 48px 0;padding-top:18px;display:flex;justify-content:space-between;position:relative;z-index:2}
+.inv-sign-new div{width:180px;text-align:center;font-size:12px;color:#888;border-top:1px solid #111;padding-top:10px}
+.inv-footer-new{margin-top:36px;background:#071321;color:#fff;padding:18px 48px;text-align:center;font-size:11px;letter-spacing:1px;position:relative;z-index:2}
+.inv-footer-new span{color:#D4AF37}
 @media(max-width:700px){
   .table-wrap{overflow:visible}
   .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}
@@ -92,10 +103,14 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
   .table-wrap td::before{content:attr(data-label);color:#D4AF37;font-weight:bold;font-size:13px;flex-shrink:0}
   .table-wrap td:last-child{border-top:1px solid rgba(255,255,255,.1);padding-top:10px}
   .table-wrap td:empty{display:none}
-  .inv-info{grid-template-columns:1fr}
-  .inv-top{flex-direction:column;gap:12px;text-align:center}
-  .inv-no{text-align:center}
-  .inv-watermark{width:320px}
+  #printArea{min-height:auto}
+  .inv-header{padding:22px 20px;flex-direction:column;gap:16px}
+  .inv-header-right{text-align:right}
+  .inv-customer-bar{margin:0 20px;flex-direction:column;align-items:flex-start;gap:12px}
+  .inv-body-new{padding:20px}
+  .inv-amount-words{margin:16px 20px 0}
+  .inv-sign-new{margin:30px 20px 0}
+  .inv-footer-new{padding:16px 20px}
 }
 </style>
 </head>
@@ -127,8 +142,8 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
     <h3 class="section-title">🛒 بيع منتج - فاتورة للزبون</h3>
     <div class="grid">
       <div><label>اختر المنتج</label><select id="saleProduct"></select></div>
-      <div><label>اختر الموزع (داخلي فقط - ما يطلع بالفاتورة)</label><select id="saleDist"></select></div>
-      <div><label>👤 اسم الزبون / المشتري *</label><input id="saleCustomer" placeholder="اكتب اسم الزبون - يطلع بالفاتورة"></div>
+      <div><label>اختر الموزع (داخلي فقط)</label><select id="saleDist"></select></div>
+      <div><label>👤 اسم الزبون *</label><input id="saleCustomer" placeholder="اكتب اسم الزبون"></div>
       <div><label>📞 رقم هاتف الزبون (اختياري)</label><input id="saleCustomerPhone" placeholder="07xxxxxxxxx"></div>
       <div><label>الكمية</label><input id="saleQty" type="number" value="1"></div>
       <div><label>السعر الكلي (بعد الخصم)</label><input id="saleTotal" readonly></div>
@@ -189,20 +204,32 @@ td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14p
 </div>
 </div>
 
-<!-- فاتورة للزبون -->
+<!-- فاتورة احترافية A4 -->
 <div id="invoiceModal" class="invoice-modal" onclick="closeInvoice(event)">
   <div class="invoice-paper" onclick="event.stopPropagation()">
     <div id="printArea">
-      <div class="inv-watermark"><img src="logo.png" alt=""></div>
-      <div class="inv-top">
-        <div class="inv-logo-box">
-          <img src="logo.png" alt="PETROYAM">
-          <div class="inv-logo-text"><b>PETROYAM</b><br><span>PREMIUM AUTOMOTIVE LUBRICANTS</span></div>
+      <div class="inv-watermark-full"><img src="logo.png" alt=""></div>
+      <div class="inv-header">
+        <div class="inv-header-left"><img src="logo.png" alt="PETROYAM"></div>
+        <div class="inv-header-right">
+          <div class="inv-title">INVOICE</div>
+          <div class="inv-title-ar">فاتورة مبيعات</div>
+          <div class="inv-num"><span>رقم الفاتورة / No.</span><br><b id="invNumber">INV-000000</b></div>
         </div>
-        <div class="inv-no"><div class="lbl">فاتورة مبيعات / INVOICE</div><div class="num" id="invNumber">INV-000000</div><div class="date" id="invDate"></div></div>
       </div>
-      <div class="inv-body" id="invoiceContent"></div>
-      <div class="inv-footer">شكراً لتعاملكم معنا | PETROYAM - GERMAN TECHNOLOGY | info@petroyam.com</div>
+      <div class="inv-customer-bar">
+        <div>
+          <div class="cust-label">الزبون / CUSTOMER</div>
+          <div class="cust-name" id="invCustomerName">-</div>
+          <div class="cust-phone" id="invCustomerPhone"></div>
+        </div>
+        <div class="date-box">
+          <div>التاريخ / Date: <b id="invDate"></b></div>
+          <div>طريقة الدفع: <b>نقدي</b></div>
+        </div>
+      </div>
+      <div id="invoiceContent"></div>
+      <div class="inv-footer-new">PETROYAM &nbsp;|&nbsp; <span>GERMAN TECHNOLOGY</span> &nbsp;|&nbsp; info@petroyam.com &nbsp;|&nbsp; شكراً لتعاملكم معنا</div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:14px;background:#f5f5f5">
       <button class="btn btn-green" onclick="doPrintInvoice()" style="margin:0;font-size:13px">🖨️ طباعة</button>
@@ -247,7 +274,6 @@ var sales=JSON.parse(localStorage.getItem('petroyam_sales'))||[];
 var trash=JSON.parse(localStorage.getItem('petroyam_trash'))||[];
 var currentUser=null; var editingUserIndex=-1; var editingProductIndex=-1;
 var currentInvoiceNo='INV-000000'; var currentInvoiceData=null;
-var LOGO_URL='logo.png';
 
 function isAdmin(){ return currentUser && currentUser.u==='admin'; }
 function hasPerm(k){ if(!currentUser) return false; if(currentUser.u==='admin') return true; return !!(currentUser.perms && currentUser.perms[k]); }
@@ -276,7 +302,7 @@ function makeSale(){
  let pi=document.getElementById('saleProduct').value;let di=document.getElementById('saleDist').value;let q=Number(document.getElementById('saleQty').value);
  let customer=document.getElementById('saleCustomer').value.trim();
  let customerPhone=document.getElementById('saleCustomerPhone').value.trim();
- if(!customer){alert('اكتب اسم الزبون أولاً - الفاتورة للزبون');document.getElementById('saleCustomer').focus();return;}
+ if(!customer){alert('اكتب اسم الزبون أولاً');document.getElementById('saleCustomer').focus();return;}
  if(pi===''||di===''){alert('اختر المنتج والموزع');return;}
  if(products[pi].qty<q){alert('الكمية غير متوفرة');return;}
  let prod=products[pi]; let unit=getFinalPrice(prod); let total=q*unit; products[pi].qty-=q;
@@ -296,59 +322,67 @@ function emptyTrash(){if(!isAdmin()){alert('بس الادمن');return;}if(confi
 function showInvoice(i){
  let s=sales[i]; if(!s) return; currentInvoiceData=s;
  let invNo='INV-'+String(s.ts||Date.now()).slice(-6); currentInvoiceNo=invNo;
- document.getElementById('invNumber').textContent=invNo; document.getElementById('invDate').textContent=s['da'+'te'];
+ document.getElementById('invNumber').textContent=invNo;
+ document.getElementById('invDate').textContent=s['da'+'te'];
+ document.getElementById('invCustomerName').textContent=s.customer||s.dist||'زبون';
+ document.getElementById('invCustomerPhone').textContent=s.customerPhone ? '📞 '+s.customerPhone : '';
  let unit=s.unitPrice|| (s.total/s.qty); let subtotal=s.qty*unit; let discountAmount=subtotal - s.total;
- let cust=s.customer||s.dist||'زبون';
- let custPhone=s.customerPhone ? '<br><span style="color:#666;font-size:12px">📞 '+s.customerPhone+'</span>' : '';
  document.getElementById('invoiceContent').innerHTML=`
-  <div class="inv-info">
-    <div><b>من / البائع:</b><br><span style="font-size:16px;font-weight:800;color:#071321">PETROYAM</span><br><span style="color:#666;font-size:12px">GERMAN TECHNOLOGY<br>info@petroyam.com</span></div>
-    <div><b>إلى / الزبون:</b><br><span style="font-size:16px;font-weight:800;color:#071321">${cust}</span>${custPhone}</div>
+  <div class="inv-body-new">
+    <table class="inv-table-new"><thead><tr><th>الوصف / DESCRIPTION</th><th class="num">الكمية</th><th class="num">سعر الوحدة</th><th class="num">الخصم</th><th>المجموع</th></tr></thead>
+    <tbody><tr><td><b>${s.product}</b><br><span style="color:#888;font-size:12px">PETROYAM - Premium Lubricant</span></td><td class="num">${s.qty}</td><td class="num">${unit.toLocaleString()}</td><td class="num">${s.discount||0}%</td><td>${s.total.toLocaleString()} د.ع</td></tr></tbody></table>
+    <div class="inv-totals"><div class="inv-totals-inner">
+      <div class="inv-totals-row"><span>المجموع قبل الخصم</span><b>${subtotal.toLocaleString()} د.ع</b></div>
+      <div class="inv-totals-row" style="color:#16A34A"><span>الخصم (${s.discount||0}%)</span><b>- ${discountAmount.toLocaleString()} د.ع</b></div>
+      <div class="inv-totals-total"><span>المبلغ الكلي المستحق / TOTAL</span><b>${s.total.toLocaleString()} د.ع</b></div>
+    </div></div>
   </div>
-  <table class="inv-table"><thead><tr><th>المنتج</th><th class="num">الكمية</th><th class="num">سعر الوحدة</th><th class="num">الخصم</th><th class="num">المجموع</th></tr></thead><tbody><tr><td><b>${s.product}</b></td><td class="num">${s.qty}</td><td class="num">${unit.toLocaleString()}</td><td class="num">${s.discount||0}%</td><td class="num"><b>${s.total.toLocaleString()}</b></td></tr></tbody></table>
-  <div style="display:flex;justify-content:flex-end;margin-top:14px"><div style="width:260px;font-size:13px;line-height:2"><div style="display:flex;justify-content:space-between"><span>المجموع قبل الخصم:</span><b>${subtotal.toLocaleString()} د.ع</b></div><div style="display:flex;justify-content:space-between;color:#16A34A"><span>الخصم (${s.discount||0}%):</span><b>- ${discountAmount.toLocaleString()} د.ع</b></div></div></div>
-  <div class="inv-total-box"><span>المبلغ الكلي المستحق</span><b>${s.total.toLocaleString()} د.ع</b></div>
-  <div class="inv-sign"><div>توقيع البائع<br><br>___________</div><div>توقيع الزبون / المستلم<br><br>___________</div><div>الختم<br><br>___________</div></div>`;
+  <div class="inv-amount-words">ملاحظة: البضاعة المباعة لا ترد ولا تستبدل إلا بعيب مصنعي. شكراً لثقتكم بـ PETROYAM.</div>
+  <div class="inv-sign-new"><div>توقيع البائع<br><br><br>___________</div><div>توقيع الزبون<br><br><br>___________</div><div>الختم<br><br><br>___________</div></div>
+  `;
  document.getElementById('invoiceModal').classList.add('open');
 }
 function closeInvoice(e){ if(e && e.target && e.target.id!=='invoiceModal' && e.target.closest('.invoice-paper')) return; document.getElementById('invoiceModal').classList.remove('open'); }
 
-function getAbsoluteLogo(){
-  try{ return new URL('logo.png', window.location.href).href; }catch(e){ return 'logo.png'; }
-}
+function getAbsoluteLogo(){ try{ return new URL('logo.png', window.location.href).href; }catch(e){ return 'logo.png'; } }
 function getInvoiceHTMLForPrint(){
   let s=currentInvoiceData; if(!s) return '';
   let unit=s.unitPrice||(s.total/s.qty); let subtotal=s.qty*unit; let disc=subtotal-s.total;
   let logo=getAbsoluteLogo();
   let cust=s.customer||s.dist||'زبون';
-  let custPhone=s.customerPhone ? '<br>📞 '+s.customerPhone : '';
+  let custPhone=s.customerPhone ? '📞 '+s.customerPhone : '';
   return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${currentInvoiceNo}</title><style>
   *{box-sizing:border-box;font-family:Arial} body{margin:0;background:#fff;color:#111}
-  @media print{ @page{size:A4 portrait;margin:12mm} *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important} }
-  .watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:520px;opacity:0.13;z-index:0}
-  .watermark img{width:100%}
-  .top{background:#071321;color:#fff;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #D4AF37;position:relative;z-index:2}
-  .top b{font-size:22px;letter-spacing:2px} .top span{color:#D4AF37;font-size:11px}
-  .logo-mini{width:110px;height:65px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
-  .num{font-size:22px;font-weight:900} .date{font-size:12px;color:#CBD5E1}
-  .body{padding:24px 28px;position:relative;z-index:2} .info{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
-  .info div{background:#F8F6EF;border:1px solid #EDE3B8;border-radius:10px;padding:12px;font-size:13px;line-height:1.8}
-  table{width:100%;border-collapse:collapse} th{background:#071321;color:#D4AF37;padding:11px;text-align:right;font-size:12px} td{padding:12px;border-bottom:1px solid #eee;font-size:14px;text-align:center}
-  td:first-child{text-align:right} .total{display:flex;justify-content:space-between;background:#071321;color:#fff;border-radius:10px;padding:14px 18px;margin-top:16px} .total b{font-size:22px}
-  .sign{display:flex;justify-content:space-between;margin-top:28px;font-size:12px;color:#666} .sign div{text-align:center;min-width:140px;border-top:1px dashed #aaa;padding-top:8px}
-  .footer{text-align:center;background:#F8F6EF;padding:12px;font-size:11px;color:#888;margin-top:20px;position:relative;z-index:2}
-  </style></head><body>
-  <div class="watermark"><img src="${logo}"></div>
-  <div class="top"><div style="display:flex;align-items:center;gap:12px"><img class="logo-mini" src="${logo}"><div><b>PETROYAM</b><br><span>PREMIUM AUTOMOTIVE LUBRICANTS</span></div></div><div style="text-align:left"><div style="color:#D4AF37;font-size:11px">فاتورة مبيعات / INVOICE</div><div class="num">${currentInvoiceNo}</div><div class="date">${s['da'+'te']}</div></div></div>
-  <div class="body"><div class="info"><div><b>من / البائع:</b><br><b style="font-size:16px">PETROYAM</b><br><span style="color:#666;font-size:12px">GERMAN TECHNOLOGY<br>info@petroyam.com</span></div><div><b>إلى / الزبون:</b><br><b style="font-size:16px">${cust}</b>${custPhone}</div></div>
-  <table><thead><tr><th>المنتج</th><th>الكمية</th><th>سعر الوحدة</th><th>الخصم</th><th>المجموع</th></tr></thead><tbody><tr><td><b>${s.product}</b></td><td>${s.qty}</td><td>${unit.toLocaleString()}</td><td>${s.discount||0}%</td><td><b>${s.total.toLocaleString()}</b></td></tr></tbody></table>
-  <div style="text-align:left;margin-top:12px;font-size:13px">المجموع قبل الخصم: ${subtotal.toLocaleString()} د.ع<br>الخصم: - ${disc.toLocaleString()} د.ع</div>
-  <div class="total"><span>المبلغ الكلي المستحق</span><b>${s.total.toLocaleString()} د.ع</b></div>
-  <div class="sign"><div>توقيع البائع<br><br>___________</div><div>توقيع الزبون<br><br>___________</div><div>الختم<br><br>___________</div></div>
-  <div class="footer">شكراً لتعاملكم معنا | PETROYAM - GERMAN TECHNOLOGY | info@petroyam.com</div></div></body></html>`;
+  @media print{ @page{size:A4;margin:0} *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important} }
+  .page{position:relative;min-height:1122px;display:flex;flex-direction:column}
+  .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0.055;z-index:0}
+  .wm img{width:92%;max-width:720px}
+  .head{padding:38px 48px 26px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #071321;position:relative;z-index:2}
+  .head img{width:150px}
+  .head .t{font-size:36px;font-weight:900;letter-spacing:4px;color:#071321;line-height:1;text-align:left}
+  .head .ta{font-size:13px;color:#D4AF37;font-weight:700;letter-spacing:2px;text-align:left}
+  .head .n{margin-top:14px;font-size:15px;text-align:left}
+  .bar{margin:0 48px;padding:18px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;position:relative;z-index:2}
+  .bar .lbl{font-size:11px;letter-spacing:2px;color:#999}.bar .name{font-size:22px;font-weight:900;color:#071321;margin-top:4px}.bar .ph{font-size:13px;color:#666}.bar .dt{font-size:13px;color:#666;line-height:1.8;text-align:left}.bar .dt b{color:#071321}
+  .body{padding:28px 48px;position:relative;z-index:2;flex:1}
+  table{width:100%;border-collapse:collapse} th{background:#071321;color:#fff;padding:14px 12px;text-align:right;font-size:12px} th:last-child,td:last-child{text-align:left} td{padding:18px 12px;border-bottom:1px solid #eee;font-size:14px} td.num{text-align:center} td:last-child{font-weight:800}
+  .tot{display:flex;justify-content:flex-end;margin-top:22px}.tot-in{width:320px}.row{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;color:#555}.tot-box{display:flex;justify-content:space-between;align-items:center;background:#071321;color:#fff;padding:16px 18px;border-radius:8px;margin-top:10px}.tot-box span{font-size:13px;color:#D4AF37}.tot-box b{font-size:24px}
+  .note{margin:20px 48px 0;padding:14px 18px;background:#F9F7F0;border:1px dashed #D4AF37;border-radius:8px;font-size:13px;color:#555;position:relative;z-index:2}
+  .sign{margin:44px 48px 0;padding-top:18px;display:flex;justify-content:space-between;position:relative;z-index:2}.sign div{width:180px;text-align:center;font-size:12px;color:#888;border-top:1px solid #111;padding-top:10px}
+  .foot{margin-top:36px;background:#071321;color:#fff;padding:18px 48px;text-align:center;font-size:11px;letter-spacing:1px;position:relative;z-index:2}.foot span{color:#D4AF37}
+  </style></head><body><div class="page">
+  <div class="wm"><img src="${logo}"></div>
+  <div class="head"><img src="${logo}"><div><div class="t">INVOICE</div><div class="ta">فاتورة مبيعات</div><div class="n"><span style="color:#888">رقم الفاتورة / No.</span><br><b>${currentInvoiceNo}</b></div></div></div>
+  <div class="bar"><div><div class="lbl">الزبون / CUSTOMER</div><div class="name">${cust}</div><div class="ph">${custPhone}</div></div><div class="dt">التاريخ / Date: <b>${s['da'+'te']}</b><br>طريقة الدفع: <b>نقدي</b></div></div>
+  <div class="body"><table><thead><tr><th>الوصف / DESCRIPTION</th><th>الكمية</th><th>سعر الوحدة</th><th>الخصم</th><th>المجموع</th></tr></thead><tbody><tr><td><b>${s.product}</b><br><span style="color:#888;font-size:12px">PETROYAM - Premium Lubricant</span></td><td style="text-align:center">${s.qty}</td><td style="text-align:center">${unit.toLocaleString()}</td><td style="text-align:center">${s.discount||0}%</td><td>${s.total.toLocaleString()} د.ع</td></tr></tbody></table>
+  <div class="tot"><div class="tot-in"><div class="row"><span>المجموع قبل الخصم</span><b>${subtotal.toLocaleString()} د.ع</b></div><div class="row" style="color:#16A34A"><span>الخصم (${s.discount||0}%)</span><b>- ${disc.toLocaleString()} د.ع</b></div><div class="tot-box"><span>المبلغ الكلي المستحق / TOTAL</span><b>${s.total.toLocaleString()} د.ع</b></div></div></div></div>
+  <div class="note">ملاحظة: البضاعة المباعة لا ترد ولا تستبدل إلا بعيب مصنعي. شكراً لثقتكم بـ PETROYAM.</div>
+  <div class="sign"><div>توقيع البائع<br><br><br>___________</div><div>توقيع الزبون<br><br><br>___________</div><div>الختم<br><br><br>___________</div></div>
+  <div class="foot">PETROYAM | <span>GERMAN TECHNOLOGY</span> | info@petroyam.com | شكراً لتعاملكم معنا</div>
+  </div></body></html>`;
 }
 function openPrintWindow(){
-  let w=window.open('','','width=800,height=900');
+  let w=window.open('','','width=900,height=1100');
   if(!w){alert('اسمح بالنوافذ المنبثقة');return null;}
   w.document.write(getInvoiceHTMLForPrint()); w.document.close(); w.focus();
   return w;
@@ -359,10 +393,9 @@ function printWithLogo(){
   let timer=setInterval(()=>{
     tries++;
     try{
-      let imgs=w.document.images;
-      let allLoaded=true;
-      for(let i=0;i<imgs.length;i++){ if(!imgs[i].complete){ allLoaded=false; break; } }
-      if(allLoaded || tries>20){ clearInterval(timer); setTimeout(()=>{ w.print(); },300); }
+      let imgs=w.document.images; let all=true;
+      for(let i=0;i<imgs.length;i++){ if(!imgs[i].complete){ all=false; break; } }
+      if(all || tries>20){ clearInterval(timer); setTimeout(()=>{ w.print(); },300); }
     }catch(e){ clearInterval(timer); setTimeout(()=>{ w.print(); },800); }
   },200);
 }
